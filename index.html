@@ -273,10 +273,10 @@ function render(){
   else if(h==='ozet'){if($('card'))make();else sumView()}
   else if(t&&!dock)focus(t);
   else if(h==='menu')menu();
-  else if(h==='yeni'||!planets().length&&!skip&&!g)start();
+  else if(h==='yeni')start();
   else if(p)planetView(p);
   else if(g&&!g.hide)galaxyView(g);
-  else if(h!=='tyt'&&h!=='ayt'&&planets().length)menu();
+  else if(h!=='tyt'&&h!=='ayt')menu();
   else universe(h==='ayt'?'ayt':'tyt');
   if(t&&dock){const b=document.createElement('button');b.className='go';b.dataset.a='refocus';b.id='mini';b.style.cssText='position:sticky;bottom:14px;margin-top:20px;align-self:center';b.textContent='Süren etüt';app.append(b)}
   sync();tick();frame(performance.now(),true)}
@@ -437,7 +437,7 @@ const D={
   rengal(id){const g=gal(id);box(['rengal',id],'Galaksinin adı',fld('Ders adı','gn',g.name,'required'),'Kaydet',()=>{put(id,{k:'g',u:g.u,at:0,...docs[id],name:$('gn').value.trim()});render()})},
   renunit(id){box(['renunit',id],'Ünitenin adı',fld('Ünite adı','un',pl(id).name,'required'),'Kaydet',()=>{put(id,strip({...pl(id),name:$('un').value.trim()}));render()})},
   edits(id,sid){const s=pl(id).s.find(x=>x.id===sid);if(!s)return;box(['edits',id,sid],'Etüdü düzenle',fld('Etüt adı','sn',s.n)+fld('Süre, dakika (yalnızca azaltılabilir)','mn',s.min,num.replace('720',s.min)),'Kaydet',()=>{const p=pl(id);put(id,strip({...p,s:p.s.map(x=>x.id===sid?{...x,n:$('sn').value.trim(),min:Math.min(x.min,Math.max(1,Math.round(+$('mn').value)||1))}:x)}));render()},`<button type="button" class="txt" data-a="dels" data-v="${id}" data-s="${sid}">Sil</button>`)},
-  about(){box(['about'],'Etüt evreni','<p><span class="dim">Yapanlar</span><br>Neverloses ve egestrol</p><p><span class="dim">İletişim</span><br><a id="ml" style="color:var(--hot);overflow-wrap:anywhere"></a></p><p class="dim">Claude ile geliştirildi</p>','Tamam',()=>{});dlg.querySelector('.txt').remove();const m=['etutevreni','gmail.com'].join(String.fromCharCode(64));$('ml').textContent=m;$('ml').href='mailto:'+m},
+  about(){box(['about'],'Etüt evreni','<p><span class="dim">Yapanlar</span><br>Neverloses ve egestrol</p><p><span class="dim">İletişim</span><br><a id="ml" style="color:var(--hot);overflow-wrap:anywhere"></a></p><p class="dim">Claude ile geliştirildi<br>Sürüm 1.1</p>','Tamam',()=>{});dlg.querySelector('.txt').remove();const m=['etutevreni','gmail.com'].join(String.fromCharCode(64));$('ml').textContent=m;$('ml').href='mailto:'+m},
   backup(){box(['backup'],'Yedek al','<p class="dim">Bu metni kopyala. Başka bir cihazda "Yedekten yükle" kısmına yapıştırabilir ya da Notlar\'da saklayabilirsin.</p><textarea id="bk" readonly aria-label="Yedek metni"></textarea>','Kopyala',()=>{const v=$('bk');v.select();const p=navigator.clipboard?.writeText(v.value);if(p)p.then(()=>{dlg.close();toast('Yedek kopyalandı.')},()=>{$('dt').textContent='Metni elle kopyala'});else $('dt').textContent='Metni elle kopyala';return 'stay'});
     $('bk').value=JSON.stringify({etutEvreni:1,docs:Object.fromEntries(Object.entries(docs).filter(([i])=>i!=='timer'))})},
   restore(){box(['restore'],'Yedekten yükle','<p class="dim">Yedek metnini yapıştır. Buradaki ilerlemen silinmez, yedektekiler eklenir.</p><textarea id="rs" required aria-label="Yedek metni"></textarea><p id="re" role="alert"></p>','Yükle',()=>{const n=load($('rs').value);if(!n){$('re').textContent='Bu metin okunamadı. Yedeğin tamamını kopyaladığından emin ol.';return 'stay'}skip=true;render();toast('Yedek yüklendi.')})},
@@ -506,7 +506,13 @@ if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }
 </script>
 <script>
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){
+  const sw=navigator.serviceWorker,had=!!sw.controller;let fresh=false,done=false;
+  // yeni sürüm inince yenile; süren etüt, mola veya açık pencere varsa bekle
+  const go=()=>{if(!fresh||done||document.querySelector('dialog[open],#clk,#mini,#fn'))return;try{if(localStorage.getItem('etut-mola'))return}catch{}done=true;location.reload()};
+  sw.addEventListener('controllerchange',()=>{if(had){fresh=true;go()}});setInterval(go,3000);
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});
+}
 navigator.storage?.persist?.().catch(()=>{});
 </script>
 </body>
