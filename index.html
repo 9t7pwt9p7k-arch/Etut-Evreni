@@ -97,7 +97,7 @@ input[aria-invalid=true]{border-color:var(--hot)!important}
 .tot{display:grid;grid-template-columns:repeat(4,1fr);background:var(--up);border-radius:18px;padding:14px 6px;text-align:center}.tot b{display:block;font:400 clamp(19px,5.600vw,27px) Unbounded,sans-serif}.tot span{font-size:14px;color:var(--dim)}
 .left{justify-content:start!important}.opt button sup{font-size:13px;margin-left:5px;font-weight:600}.opt .has{border-color:var(--hot);color:var(--hot)}
 .bar{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--hot);border-radius:5px}.bar i.y{float:left;border-radius:0}.bar i.b{float:left;background:#8d8778;border-radius:0}
-.row{display:block;width:100%;text-align:left;background:none;border-radius:0;border-top:1px solid var(--line);padding:12px 0}.row>span{display:flex;justify-content:space-between;gap:12px}.row small{color:var(--dim);font-size:14px;display:block}.row em{font-style:normal;font-weight:600;flex:none}
+.log li.bl{flex-wrap:wrap;padding:14px 0}.bl>div:first-child{flex:1 1 200px}.bl .chips{flex:none;justify-content:start}.row{display:block;width:100%;text-align:left;background:none;border-radius:0;border-top:1px solid var(--line);padding:12px 0}.row>span{display:flex;justify-content:space-between;gap:12px}.row small{color:var(--dim);font-size:14px;display:block}.row em{font-style:normal;font-weight:600;flex:none}
 #stage{display:block;width:100%;height:clamp(250px,44vh,440px)}
 .mid{text-align:center;justify-items:center;display:grid;gap:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -124,6 +124,7 @@ dialog::backdrop{background:#000b}dialog form{display:grid;gap:14px}dialog .chip
 <main id="app"></main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <dialog id="alarm" aria-labelledby="at"><h2 id="at">Mola bitti</h2><p class="dim" style="margin:10px 0 18px">Hazırsan yeni bir etüde başlayabilirsin.</p><div class="end"><button class="go" data-a="hush">Alarmı kapat</button></div></dialog>
+<dialog id="xalarm" aria-labelledby="xt2"><h2 id="xt2">Süre doldu</h2><p class="dim" style="margin:10px 0 18px">Denemeyi bitirebilir ya da ek süreyle çözmeye devam edebilirsin.</p><div class="end"><button class="txt" data-a="xhush">Alarmı kapat</button><button data-a="xext" style="background:var(--bg)">Ek süre</button><button class="go" data-a="xend">Denemeyi bitir</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -167,7 +168,12 @@ say:{n:'Sayısal',l:[AMAT,L('fiz','Fizik',14,'ayt-fizik'),L('kim','Kimya',13,'ay
 ea:{n:'Eşit ağırlık',l:[AMAT,...SOS1]},
 soz:{n:'Sözel',l:[...SOS1,L('tar2','Tarih-2',11,'ayt-tarih'),L('cog2','Coğrafya-2',11,'ayt-cog'),L('fel','Felsefe Grubu',12,'ayt-fel'),L('din','Din Kültürü',6,'ayt-din')]},
 dil:{n:'Dil',l:[L('ydt','Yabancı Dil',80,'ayt-ydt')]}};
-const exName=a=>a==='tyt'?'TYT':a==='dil'?'YDT':'AYT '+EX[a].n;
+/* branş denemeleri: m = seçilebilen süreler (dakika) */
+{const t=k=>EX.tyt.l.filter(l=>k.includes(l.k)),B=(id,u,n,m,l)=>EX[id]={n,u,m,l,br:1};
+B('btur','tyt','TYT Türkçe',[45,50,55],t(['tur']));B('bsos','tyt','TYT Sosyal',[15,20,25],t(['tar','cog','fel','din']));B('bmat','tyt','TYT Matematik',[70,75,80],t(['mat']));B('bfen','tyt','TYT Fen',[15,20,25],t(['fiz','kim','biy']));
+B('amat','ayt','AYT Matematik',[80,90,100],[AMAT]);B('afen','ayt','AYT Fen',[70,80,90],EX.say.l.slice(1));B('ased','ayt','AYT Edebiyat Sosyal-1',[60,70,80],SOS1);B('asos','ayt','AYT Sosyal-2',[60,70,80],EX.soz.l.slice(3));B('aydt','ayt','YDT Yabancı Dil',[100,110,120],EX.dil.l)}
+const uOf=a=>EX[a]?.u||(a==='tyt'?'tyt':'ayt');
+const exName=a=>EX[a].br?EX[a].n+' branş':a==='tyt'?'TYT':a==='dil'?'YDT':'AYT '+EX[a].n;
 
 /* ---- Kayıt: önce cihaz, sonra hesap ---- */
 let docs={},dirty={},col=null,cloud='wait',ver=0,busy=false;
@@ -219,6 +225,7 @@ let dm=null,dmOf=null;
 function days(){if(dmOf===docs)return dm;dmOf=docs;dm={};
   for(const p of planets())for(const s of p.s){const mid=new Date(s.t);mid.setHours(0,0,0,0);const a=Math.min(s.min,Math.max(0,Math.round((mid-(s.t-s.min*6e4))/6e4)));
     if(a)(dm[day(mid-1)]??=[]).push({p,s,m:a});if(s.min-a)(dm[day(s.t)]??=[]).push({p,s,m:s.min-a})}
+  for(const e of exams())if(e.min>0)(dm[day(e.fin||e.at)]??=[]).push({e,s:{t:e.fin||e.at},m:e.min});
   return dm}
 const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
 const sumDay=d=>(days()[day(d)]||[]).reduce((a,x)=>a+x.m,0);
@@ -333,7 +340,8 @@ const uniBar=u=>`<div class="uni" role="group" aria-label="Evren">${['tyt','ayt'
 
 function render(){
   scene=null;const t=T(),h=location.hash.slice(1),p=pl(h),g=gal(h);
-  if(h==='mola')breakView();
+  if(bx&&!xdock)xView();
+  else if(h==='mola')breakView();
   else if(h==='ozet'){if($('card'))make();else sumView()}
   else if(t&&!dock)focus(t);
   else if(h==='menu')menu();
@@ -345,7 +353,8 @@ function render(){
   else if(g&&!g.hide)galaxyView(g);
   else if(h!=='tyt'&&h!=='ayt')hub();
   else universe(h==='ayt'?'ayt':'tyt');
-  if(t&&dock){const b=document.createElement('button');b.className='go';b.dataset.a='refocus';b.id='mini';b.style.cssText='position:sticky;bottom:14px;margin-top:20px;align-self:center';b.textContent='Süren etüt';app.append(b)}
+  if(bx&&xdock&&!$('xmini')){const b=document.createElement('button');b.className='go';b.dataset.a='xback';b.id='xmini';b.style.cssText='position:sticky;bottom:14px;margin-top:20px;align-self:center;z-index:2';app.append(b);xTick()}
+  if(t&&dock&&!(bx&&!xdock)){const b=document.createElement('button');b.className='go';b.dataset.a='refocus';b.id='mini';b.style.cssText='position:sticky;bottom:14px;margin-top:20px;align-self:center';b.textContent='Süren etüt';app.append(b)}
   if(h!=='mola')quiet=false;music();sync();tick();frame(performance.now(),true)}
 
 const SHIP=`<svg viewBox="0 0 80 80" aria-hidden="true"><g transform="rotate(28 40 40)">
@@ -414,13 +423,13 @@ function exList(){
   document.body.dataset.u='tyt';const all=exams(),kinds=Object.keys(EX).filter(a=>exams(a).length),w=weak(all.slice(0,5));
   app.innerHTML=`<button class="txt back" data-a="open" data-v="ana">‹ Ana ekran</button><div class="wrap">${all.length?'':'<canvas id="stage" class="sm" role="img" aria-label="Kuyruklu yıldız"></canvas>'}<h1>Deneme analizcisi</h1>
   <p class="dim">${all.length?'Bir denemeye dokununca ayrıntısı açılır.':'Denemeni ders ders gir, yanlış ve boşlarının ünitesini seç. Hangi üniteye dönmen gerektiği burada birikir.'}</p>
-  ${dr?`<button class="go big" data-a="open" data-v="analiz">Yarım kalan analize devam et<small>${dr.a?exName(dr.a):'Yeni analiz'}</small></button><button class="big" data-a="newex">Baştan yeni analiz</button>`:'<button class="go big" data-a="newex">Yeni analiz</button>'}
-  ${kinds.map(a=>{const E=exams(a),q=EX[a].l.reduce((z,l)=>z+l.q,0);return`<section style="margin-top:28px"><h2 style="margin-bottom:10px">${exName(a)} netlerin</h2>${E.map(e=>{const t=tot(e);return`<button class="row" data-a="open" data-v="${esc(e.id)}"><span><span>${esc(e.name)}<small>${dt(e.t)}${t.q<q?', '+t.q+' soruluk':''}</small></span><em>${nf(t.net)}</em></span><span class="bar"><i style="width:${Math.max(0,t.net)/q*100}%"></i></span></button>`}).join('')}</section>`}).join('')}
+  ${bx?'<button class="go big" data-a="xback">Süren denemeye dön<small id="xmini"></small></button>':''}${dr?`<button class="go big" data-a="open" data-v="analiz">Yarım kalan analize devam et<small>${dr.a?exName(dr.a):'Yeni analiz'}</small></button>${dr.min&&!dr.id?'<button class="big" data-a="dropex">Bu analizi sil</button>':'<button class="big" data-a="newex">Baştan yeni analiz</button>'}`:'<button class="go big" data-a="newex">Yeni analiz</button>'}
+  ${kinds.map(a=>{const E=exams(a),q=EX[a].l.reduce((z,l)=>z+l.q,0);return`<section style="margin-top:28px"><h2 style="margin-bottom:10px">${exName(a)} netlerin</h2>${E.map(e=>{const t=tot(e);return`<button class="row" data-a="open" data-v="${esc(e.id)}"><span><span>${esc(e.name)}<small>${dt(e.t)}${e.min?', '+mins(e.min):''}${t.q<q?', '+t.q+' soruluk':''}</small></span><em>${nf(t.net)}</em></span><span class="bar"><i style="width:${Math.max(0,t.net)/q*100}%"></i></span></button>`}).join('')}</section>`}).join('')}
   ${w.length?`<section style="margin-top:28px"><h2>En çok takıldığın üniteler</h2><p class="dim" style="font-size:14px;margin-top:4px">Son ${Math.min(5,all.length)} denemeden. Şeftali yanlış, gri boş.</p>${weakBox(w,10)}</section>`:''}</div>`;
   scene=(x,w,h,t)=>comet(x,w,h,.8,t)}
 function exView(e){
-  document.body.dataset.u=e.a==='tyt'?'tyt':'ayt';const t=tot(e),key=z=>EX[z.a].l.filter(l=>got(z,l)).map(l=>l.k).join(),pr=exams(e.a).find(z=>(z.t<e.t||z.t===e.t&&z.at<e.at)&&key(z)===key(e)),df=pr?t.net-tot(pr).net:0,w=weak([e]),un=t.y+t.b-w.reduce((a,z)=>a+z.y+z.b,0);
-  app.innerHTML=`<button class="txt back" data-a="open" data-v="deneme">‹ Denemelerim</button><div class="wrap"><canvas id="stage" class="sm" role="img" aria-label="Denemenin kuyruklu yıldızı"></canvas><h1>${esc(e.name)}</h1><p class="dim">${exName(e.a)}, ${dt(e.t)}${pr?'. '+esc(pr.name)+' denemesine göre '+(df?nf(Math.abs(df))+' net '+(df>0?'fazla':'az'):'aynı net'):''}</p>
+  document.body.dataset.u=uOf(e.a);const t=tot(e),key=z=>EX[z.a].l.filter(l=>got(z,l)).map(l=>l.k).join(),pr=exams(e.a).find(z=>(z.t<e.t||z.t===e.t&&z.at<e.at)&&key(z)===key(e)),df=pr?t.net-tot(pr).net:0,w=weak([e]),un=t.y+t.b-w.reduce((a,z)=>a+z.y+z.b,0);
+  app.innerHTML=`<button class="txt back" data-a="open" data-v="deneme">‹ Denemelerim</button><div class="wrap"><canvas id="stage" class="sm" role="img" aria-label="Denemenin kuyruklu yıldızı"></canvas><h1>${esc(e.name)}</h1><p class="dim">${exName(e.a)}, ${dt(e.t)}${pr?'. '+esc(pr.name)+' denemesine göre '+(df?nf(Math.abs(df))+' net '+(df>0?'fazla':'az'):'aynı net'):''}${e.min?`<br>Süre: ${mins(e.min)}${e.min>e.plan?' ('+e.plan+' dk + '+(e.min-e.plan)+' dk ek süre)':e.min<e.plan?', '+(e.plan-e.min)+' dk erken bitti':''}`:''}</p>
   ${totBox(t)}<section style="margin-top:26px"><h2>Ders ders</h2><ul class="log">${EX[e.a].l.map(l=>{const g=got(e,l);return g?`<li><div>${l.n}<small>${g.d} doğru, ${g.y} yanlış, ${g.b} boş</small><span class="bar"><i style="width:${Math.max(0,g.net)/l.q*100}%"></i></span></div><b>${nf(g.net)}<span class="dim" style="font-weight:400"> / ${l.q}</span></b></li>`:''}).join('')}</ul></section>
   <section style="margin-top:26px"><h2>Dönmen gereken üniteler</h2>${w.length?weakBox(w,99):`<p class="dim" style="margin-top:6px">${t.y+t.b?'Henüz ünite seçmedin.':'Yanlışın da boşun da yok.'}</p>`}${un>0&&w.length?`<p class="dim" style="font-size:14px;margin-top:8px">${un} sorunun ünitesi seçilmedi.</p>`:''}</section>
   <div class="acts"><button data-a="editex" data-v="${esc(e.id)}">Düzenle</button><button data-a="delex" data-v="${esc(e.id)}">Denemeyi sil</button></div></div>`;
@@ -434,11 +443,15 @@ const wrongs=()=>EX[dr.a].l.filter(l=>{const g=got(dr,l);return g&&g.y+g.b>0});
 const used=(k,m)=>dr.w.filter(w=>w.k===k).reduce((a,w)=>a+w[m],0);
 const units=l=>l.g.map(g=>{const G=gal(g),n=[...(G?.tips||[])];for(const x of[...planets(g).map(p=>p.name),...dr.w.filter(w=>w.g===g).map(w=>w.n)])if(!n.some(y=>same(x,y)))n.push(x);return{g,name:G?.name||'',n}});
 function wizard(){
-  if(!dr){dr={step:'tur',r:{},w:[]};keep()}document.body.dataset.u=dr.a&&dr.a!=='tyt'||dr.u==='ayt'?'ayt':'tyt';
+  if(!dr){dr={step:'tur',r:{},w:[]};keep()}document.body.dataset.u=dr.u==='ayt'||dr.a&&uOf(dr.a)==='ayt'?'ayt':'tyt';
   const top=t=>`<button class="txt back" data-a="${dr.step==='tur'?'open':'wback'}" data-v="deneme" id="draft">‹ ${dr.step==='tur'?'Denemelerim':'Geri'}</button><div class="wrap start" style="max-width:640px;margin:0 auto">${t}</div>`;
   if(dr.step==='tur'){app.innerHTML=top(`<h1>Hangi deneme?</h1><button class="big ${dr.u==='tyt'?'go':''}" data-a="wtype" data-v="tyt">TYT<small>120 soru</small></button><button class="big" data-a="wtype" data-v="ayt" aria-expanded="${dr.u==='ayt'}">AYT<small>Alanına göre 80 soru</small></button>
+    <button class="big" data-a="wbr">Branş denemesi<small>Süreyi seç, burada çöz, sonra analiz et</small></button>
     ${dr.u==='ayt'?`<h2 style="margin-top:26px">Alanını seç</h2>${['say','ea','soz','dil'].map(a=>`<button class="big" data-a="warea" data-v="${a}">${EX[a].n}<small>${EX[a].l.map(l=>l.n).join(', ')}</small></button>`).join('')}`:''}`);return}
-  if(dr.step==='puan'){app.innerHTML=top(`<h1>${exName(dr.a)} sonuçların</h1><p class="dim">Doğru ve yanlışını yaz, boşlar kendiliğinden hesaplanır. Çözmediğin dersi boş bırak.</p>
+  if(dr.step==='brans'){const u=dr.u||'tyt',sel=EX[dr.a]?.br?dr.a:'';app.innerHTML=top(`<h1>Branş denemesi</h1><div class="uni" style="max-width:none;margin-bottom:0" role="group" aria-label="Sınav">${['tyt','ayt'].map(k=>`<button data-a="wbu" data-v="${k}" aria-pressed="${u===k}">${k.toUpperCase()}</button>`).join('')}</div>
+    <p class="dim">Dersini ve süreni seç.</p><ul class="log">${Object.keys(EX).filter(k=>EX[k].br&&EX[k].u===u).map(k=>`<li class="bl"><div><b>${EX[k].n}</b><small>${EX[k].l.reduce((a,l)=>a+l.q,0)} soru${EX[k].l.length>1?': '+EX[k].l.map(l=>l.n).join(', '):''}</small></div><div class="chips" role="group" aria-label="${EX[k].n} süresi">${EX[k].m.map(m=>`<button data-a="wbm" data-v="${k}" data-s="${m}" aria-pressed="${sel===k&&dr.plan===m}">${m} dk</button>`).join('')}</div></li>`).join('')}</ul>
+    <button class="go big" data-a="xgo" ${sel&&dr.plan?'':'disabled style="opacity:.45"'}>${sel&&dr.plan?'Denemeyi başlat':'Önce süre seç'}${sel&&dr.plan?`<small>${EX[sel].n}, ${dr.plan} dakika</small>`:''}</button><p class="dim" style="font-size:14px">Süre dolunca alarm çalar. Alarm için oyunu açık tut.</p>`);return}
+  if(dr.step==='puan'){app.innerHTML=top(`<h1>${exName(dr.a)} sonuçların</h1><p class="dim">Doğru ve yanlışını yaz, boşlar kendiliğinden hesaplanır. Çözmediğin dersi boş bırak.${dr.min?' Süren: '+mins(dr.min)+'. Analizi bitirince çalışma sürene eklenir.':''}</p>
     <label>Deneme adı<input id="xn" maxlength="60" autocomplete="off" value="${esc(dr.name||'')}" placeholder="${esc(autoName())}"></label><label>Tarih<input id="xt" type="date" value="${iso(dr.t||Date.now())}" max="${iso(Date.now())}"></label>
     <div class="sc"><small></small><small>Doğru</small><small>Yanlış</small><small>Boş</small>${EX[dr.a].l.map(l=>`<b>${l.n}<small>${l.q} soru</small></b>${['d','y'].map(m=>`<input id="x-${l.k}-${m}" data-k="${l.k}" data-m="${m}" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-label="${l.n} ${m==='d'?'doğru':'yanlış'}" value="${esc(dr.r[l.k]?.[m]??'')}">`).join('')}<span id="b-${l.k}"></span><p class="bad" id="e-${l.k}" role="alert" hidden></p>`).join('')}</div>
     <div id="xtot"></div><button class="go big" data-a="wscore" id="xgo">Devam et</button>`);score();return}
@@ -455,8 +468,8 @@ function score(){let bad=0;for(const l of EX[dr.a].l){const g=got(dr,l),o=g&&g.b
   const t=tot(dr);$('xtot').innerHTML=t.q&&!bad?totBox(t):'';return!bad&&t.q>0}
 document.addEventListener('input',e=>{const i=e.target;if(!dr||dr.step!=='puan')return;if(i.id==='xn')dr.name=i.value;else if(i.id==='xt'){const[y,m,d]=i.value.split('-').map(Number);if(y)dr.t=new Date(y,m-1,d,12).getTime()}
   else if(i.dataset.m){const v=i.value.replace(/\D/g,'');if(v!==i.value)i.value=v;const q=dr.r[i.dataset.k]||={};if(v==='')delete q[i.dataset.m];else q[i.dataset.m]=+v;if(!Object.keys(q).length)delete dr.r[i.dataset.k];score()}else return;keep()});
-function finishEx(){const id=dr.id||uid('d'),L=EX[dr.a].l,r={};for(const l of L){const g=got(dr,l);if(g)r[l.k]={d:g.d,y:g.y}}
-  put(id,{k:'d',a:dr.a,name:(dr.name||'').trim()||autoName(),t:dr.t||Date.now(),at:docs[id]?.at||Date.now(),r,w:dr.w.filter(w=>r[w.k]&&w.y+w.b>0)});dr=null;keep();go(id);toast('Analiz kaydedildi.')}
+function finishEx(){const was=dr.id,id=was||uid('d'),L=EX[dr.a].l,r={};for(const l of L){const g=got(dr,l);if(g)r[l.k]={d:g.d,y:g.y}}const tm=dr.min?{min:dr.min,plan:dr.plan,fin:dr.fin}:{};
+  put(id,{k:'d',a:dr.a,name:(dr.name||'').trim()||autoName(),t:dr.t||Date.now(),at:docs[id]?.at||Date.now(),...tm,r,w:dr.w.filter(w=>r[w.k]&&w.y+w.b>0)});dr=null;keep();go(id);toast(tm.min&&!was?mins(tm.min)+' çalışma sürene eklendi.':'Analiz kaydedildi.')}
 function toUnits(i){const Q=wrongs();if(!Q.length)return finishEx();dr.step='unite';dr.i=i;dr.m=got(dr,Q[i]).y?'y':'b';keep();wizard();scrollTo(0,0)}
 
 function start(){
@@ -483,19 +496,41 @@ function stats(){const el=$('st');if(!el)return;const N=month?30:7,L=Array.from(
   <div class="${month?'month':'week'}">${wk.map(x=>`<button class="col${x.n?'':' now'}" data-a="day" data-v="${x.n}" aria-pressed="${pick===x.n}" aria-label="${x.d.toLocaleDateString('tr',{day:'numeric',month:'long'})}, ${mins(x.m)}"><span>${x.m||''}</span><i style="height:${x.m/mx*100}%"></i><span>${month?x.d.getDate()+(x.d.getDate()===1||x.n===29?' '+x.d.toLocaleDateString('tr',{month:'short'}):''):x.d.toLocaleDateString('tr',{weekday:'short'})}</span></button>`).join('')}</div>
   <p class="dim" style="font-size:14px;margin-top:6px">Son ${N} gün, iki evren birlikte, dakika. Toplam ${mins(wk.reduce((a,x)=>a+x.m,0))}.${list?'':' O gün ne yaptığını görmek için sütuna dokun.'}</p>
   <button data-a="open" data-v="ozet" style="margin-top:14px">Haftalık özeti paylaş</button>
-  ${list?`<div style="margin-top:20px"><h2>${ago(pick).toLocaleDateString('tr',{day:'numeric',month:'long',weekday:'long'})}</h2>${list.length?`<p class="dim">${list.length} etüt, ${mins(list.reduce((a,x)=>a+x.m,0))}</p><ul class="log">${list.map(x=>{const g=gal(x.p.g);return`<li><div>${esc(x.p.name)}<small>${esc((g?g.u.toUpperCase()+' '+g.name:'')+', '+mins(x.m)+', bitiş '+new Date(x.s.t).toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'}))}${x.s.n?'<br>'+esc(x.s.n):''}</small></div><button class="txt" data-a="open" data-v="${esc(x.p.id)}">Üniteye git</button></li>`}).join('')}</ul>`:'<p class="dim">Bu gün etüt yapmadın.</p>'}</div>`:''}`;
+  ${list?`<div style="margin-top:20px"><h2>${ago(pick).toLocaleDateString('tr',{day:'numeric',month:'long',weekday:'long'})}</h2>${list.length?`<p class="dim">${[[list.filter(x=>x.p).length,'etüt'],[list.filter(x=>x.e).length,'deneme']].filter(z=>z[0]).map(z=>z.join(' ')).join(', ')}, ${mins(list.reduce((a,x)=>a+x.m,0))}</p><ul class="log">${list.map(x=>{if(x.e){const t=tot(x.e);return`<li><div>${esc(x.e.name)}<small>${x.e.name.startsWith(exName(x.e.a))?'':exName(x.e.a)+' denemesi, '}${mins(x.m)}, bitiş ${new Date(x.s.t).toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'})}<br><b style="color:var(--ink)">${t.d} D / ${t.y} Y / ${t.b} B</b></small></div><button class="txt" data-a="open" data-v="${esc(x.e.id)}">Ayrıntı</button></li>`}const g=gal(x.p.g);return`<li><div>${esc(x.p.name)}<small>${esc((g?g.u.toUpperCase()+' '+g.name:'')+', '+mins(x.m)+', bitiş '+new Date(x.s.t).toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'}))}${x.s.n?'<br>'+esc(x.s.n):''}</small></div><button class="txt" data-a="open" data-v="${esc(x.p.id)}">Üniteye git</button></li>`}).join('')}</ul>`:'<p class="dim">Bu gün süreli çalışma yapmadın.</p>'}</div>`:''}`;
   const mo=el.querySelector('.month');if(mo)mo.scrollLeft=x0??1e5}
 
 function streakBox(){const k=streak(),Y=[34,16,28,10,30,14,24],X=i=>22+i*46,on=Y.map((_,i)=>active(6-i)),ok=Y.map((_,i)=>on[i]||k.off.has(6-i));
   return`<div class="streak"><p><b>${k.n?k.n+' günlük seri':'Yeni bir seri başlat'}</b></p><svg viewBox="0 0 320 66" role="img" aria-label="Son yedi günün ${on.filter(Boolean).length} gününde çalıştın">${Y.map((y,i)=>i&&ok[i]&&ok[i-1]?`<line x1="${X(i-1)}" y1="${Y[i-1]}" x2="${X(i)}" y2="${y}" stroke="var(--hot)" stroke-opacity=".6"/>`:'').join('')}${Y.map((y,i)=>on[i]?`<path d="M${X(i)} ${y-9}l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z" fill="var(--hot)"/>`:k.off.has(6-i)?`<circle cx="${X(i)}" cy="${y}" r="7" fill="#000"/><path d="M${X(i)+2} ${y-6}a6.200 6.200 0 1 0 4 8.500a5 5 0 0 1-4-8.500z" fill="var(--ink)"/>`:`<circle cx="${X(i)}" cy="${y}" r="3" fill="none" stroke="var(--dim)"/>`).join('')}${Y.map((_,i)=>`<text x="${X(i)}" y="62">${ago(6-i).toLocaleDateString('tr',{weekday:'short'})}</text>`).join('')}</svg><p class="dim" style="font-size:14px">${k.today?'Bugün seriyi korudun.':k.n&&!k.free?'Seriyi korumak için bugün 1 dakika çalış ya da deneme analizi yap.':'Bugün 1 dakika çalış ya da deneme analizi yap.'}${k.n?k.free?' Bu hafta 1 izin günün var.':' Bu haftaki izin gününü kullandın.':''}</p></div>`}
 
+/* ---- Süreli branş denemesi ---- */
+let bx=null,xdock=false;const XK='etut-brans';try{bx=JSON.parse(localStorage.getItem(XK)||'null')}catch{}
+const saveX=b=>{bx=b;try{b?localStorage.setItem(XK,JSON.stringify(b)):localStorage.removeItem(XK)}catch{}};
+const xOver=()=>Date.now()>=bx.end;
+/* erken: geçen süre; süre doldu: seçilen süre; ek süre: seçilen + ek */
+const xMin=()=>bx.ext?bx.plan+Math.min(180,Math.floor((Date.now()-bx.ext)/6e4)):xOver()?bx.plan:Math.floor((Date.now()-bx.start)/6e4);
+const xText=()=>bx.ext?'+'+clock(Date.now()-bx.ext):clock(Math.max(0,Math.ceil((bx.end-Date.now())/1000)*1000));
+function xView(){
+  document.body.dataset.u=uOf(bx.a);const o=xOver()&&!bx.ext;
+  app.innerHTML=`<div class="mid focus"><canvas id="stage" role="img" aria-label="Kuyruklu yıldız"></canvas><p>${EX[bx.a].n} branş denemesi<br><span class="dim">${bx.plan} dakika</span></p><div class="clock" id="xclk" role="timer" data-o="${o?1:0}"></div><p class="dim">${bx.ext?'Ek süre':o?'Süre doldu. Bitir ya da ek süreyle devam et.':'Kalan süre'}</p>
+  <div class="chips">${o?'<button data-a="xext">Ek süre</button>':''}<button class="go" data-a="xend">Denemeyi bitir</button></div>
+  <div class="chips" style="gap:0"><button class="txt" style="border:0" data-a="xdock">Ana ekrana dön</button><button class="txt" style="border:0" data-a="xcancel">Vazgeç</button></div></div>`;
+  scene=(x,w,h,t)=>comet(x,w,h,bx?Math.min(1,(Date.now()-bx.start)/(bx.plan*6e4)):1,t);xTick()}
+function xTick(){if(!bx)return;const k=$('xclk'),c=xText();
+  if(k){if(k.dataset.o==='0'&&xOver()&&!bx.ext)return xRing();if(k.dataset.c!==c){k.dataset.c=c;k.innerHTML=[...c].map(z=>`<span${z===':'?' class="c"':''}>${z}</span>`).join('')}}
+  if($('xmini'))$('xmini').textContent=EX[bx.a].n+', '+c;if(xOver()&&!bx.rang)xRing()}
+function xRing(){const first=!bx.rang;if(first)saveX({...bx,rang:true});if(first||$('xclk'))render();if(!first)return;
+  if(!$('xalarm').open)$('xalarm').showModal();clearInterval(ring);let n=0;beep();ring=setInterval(()=>{if(++n>40)clearInterval(ring);else beep()},1500)}
+function xEnd(m){clearInterval(ring);if($('xalarm').open)$('xalarm').close();if(dlg.open)dlg.close();awake(false);
+  dr={step:'puan',u:EX[bx.a].u,a:bx.a,r:{},w:[],t:Date.now(),min:Math.max(1,m),plan:bx.plan,fin:Date.now()};keep();saveX(null);xdock=false;go('analiz');scrollTo(0,0)}
+$('xalarm').addEventListener('close',()=>clearInterval(ring));setInterval(xTick,250);
+
 /* ---- Haftalık özet ---- */
 let off=0,shot=null,dl=null,who='',draws=0;try{who=localStorage.getItem('etut-ad')||''}catch{}
 function week(o){const back=(ago(0).getDay()+6)%7+7*o,L=[0,1,2,3,4,5,6].map(i=>{const n=back-i;return{d:ago(n),n,m:n<0?0:sumDay(ago(n))}}),keys=new Set(L.map(x=>day(x.d))),
   ss=planets().flatMap(p=>p.s.filter(x=>keys.has(day(x.t))).map(x=>({p,x}))),by={},pb={};
-  for(const x of L)for(const e of days()[day(x.d)]||[]){by[e.p.g]=(by[e.p.g]||0)+e.m;pb[e.p.id]=(pb[e.p.id]||0)+e.m}
+  for(const x of L)for(const e of days()[day(x.d)]||[]){if(e.e){const l=EX[e.e.a].l;if(l.length===1)by[l[0].g[0]]=(by[l[0].g[0]]||0)+e.m;continue}by[e.p.g]=(by[e.p.g]||0)+e.m;pb[e.p.id]=(pb[e.p.id]||0)+e.m}
   const top=q=>Object.entries(q).sort((a,b)=>b[1]-a[1])[0]?.[0],a=L[0].d,b=L[6].d,mo=d=>d.toLocaleDateString('tr',{month:'long'}),tg=gal(top(by));
-  return{L,ss,tot:L.reduce((q,x)=>q+x.m,0),n:ss.length,act:L.filter(x=>x.m).length,top:tg?tg.u.toUpperCase()+' '+tg.name:'',pid:top(pb),range:a.getDate()+(a.getMonth()===b.getMonth()?'':' '+mo(a))+' – '+b.getDate()+' '+mo(b)+' '+b.getFullYear()}}
+  return{L,ss,tot:L.reduce((q,x)=>q+x.m,0),n:ss.length,x:exams().filter(e=>e.min>0&&keys.has(day(e.fin||e.at))).length,act:L.filter(x=>x.m).length,top:tg?tg.u.toUpperCase()+' '+tg.name:'',pid:top(pb),range:a.getDate()+(a.getMonth()===b.getMonth()?'':' '+mo(a))+' – '+b.getDate()+' '+mo(b)+' '+b.getFullYear()}}
 async function card(o,name){
   try{await Promise.all(['400 90px Unbounded','500 30px Figtree','600 30px Figtree'].map(q=>document.fonts.load(q,'ağŞİ0')))}catch{}
   const W=week(o),c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),I='#ded8ca',D='#a8a59c',H='#e0a08c',U='Unbounded,sans-serif',F='Figtree,sans-serif';
@@ -505,12 +540,12 @@ async function card(o,name){
   tx(name||'Haftalık özet',70,112,'400 46px '+U,I,'left',560);tx(W.range,1010,108,'500 32px '+F,D,'right',390);
   const h=Math.floor(W.tot/60),m=W.tot%60,parts=[[String(h),'saat'],[String(m),'dakika']];let X=70;
   for(const[v,l]of parts){x.font='400 128px '+U;const w=x.measureText(v).width;tx(v,X,806,'400 128px '+U,H);tx(l,X+w+16,806,'500 40px '+F,I);x.font='500 40px '+F;X+=w+16+x.measureText(l).width+44}
-  const k=[[W.n,'etüt'],[W.act+'/7','gün çalıştı'],[W.act?mins(Math.round(W.tot/W.act)):'0 dk','çalışılan gün ortalaması']],kx=[70,330,610];
+  const k=[W.x?[W.n+' + '+W.x,'etüt + deneme']:[W.n,'etüt'],[W.act+'/7','gün çalıştı'],[W.act?mins(Math.round(W.tot/W.act)):'0 dk','çalışılan gün ortalaması']],kx=[70,330,610];
   k.forEach(([v,l],i)=>{tx(String(v),kx[i],912,'400 52px '+U,I,'left',i===2?400:240);tx(l,kx[i],958,'500 30px '+F,D)});
   const mx=Math.max(1,...W.L.map(q=>q.m)),bw=940/7;W.L.forEach((q,i)=>{const X=70+i*bw,b=q.m/mx*150,bh=Math.max(6,b);x.fillStyle=q.m?(q.m===mx?H:'#8d6a60'):'#3d3c39';x.beginPath();x.roundRect?x.roundRect(X+14,1196-bh,bw-28,bh,Math.min(12,bh/2)):x.rect(X+14,1196-bh,bw-28,bh);x.fill();if(q.m)tx(String(q.m),X+bw/2,1184-bh,'500 28px '+F,I,'center');tx(q.d.toLocaleDateString('tr',{weekday:'short'}),X+bw/2,1238,'500 28px '+F,D,'center')});
   tx('Etüt evreni',70,1306,'400 28px '+U,I);if(W.top)tx('En çok: '+W.top,1010,1306,'500 30px '+F,D,'right',560);
   return{W,blob:await new Promise(q=>c.toBlob(q,'image/png'))}}
-const say=(W,n)=>(n?n+', ':'')+W.range+': '+Math.floor(W.tot/60)+' saat '+W.tot%60+' dakika, '+W.n+' etüt, '+W.act+'/7 gün çalıştı. (Etüt evreni)';
+const say=(W,n)=>(n?n+', ':'')+W.range+': '+Math.floor(W.tot/60)+' saat '+W.tot%60+' dakika, '+W.n+' etüt, '+(W.x?W.x+' branş denemesi, ':'')+W.act+'/7 gün çalıştı. (Etüt evreni)';
 function sumView(){
   app.innerHTML=`<button class="txt back" data-a="open" data-v="menu">‹ Evrenim</button><div class="start mid" style="margin-top:8px"><h1>Haftalık özet</h1>
   <div class="uni" role="group" aria-label="Hafta" style="margin:0;width:100%;max-width:none">${['Bu hafta','Geçen hafta'].map((t,i)=>`<button data-a="wk" data-v="${i}" aria-pressed="${off===i}">${t}</button>`).join('')}</div>
@@ -575,14 +610,14 @@ const saveBr=b=>{br=b;try{b?localStorage.setItem(BK,JSON.stringify(b)):localStor
 const left=()=>br?(br.end?Math.max(0,br.end-Date.now()):br.left):0;
 function audio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}}
 async function awake(on){try{if(on)lock??=await navigator.wakeLock.request('screen');else{const l=lock;lock=null;await l?.release()}}catch{lock=null}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){lock=null;if(br?.end)awake(true)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){lock=null;if(br?.end||bx)awake(true)}});
 function beep(){if(!ac)return;if(ac.state!=='running'){ac.resume?.().catch(()=>{});return}
   [660,880,660].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.28;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.4,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.26);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.28)})}
 function alarm(){const late=Date.now()-br.end;quiet=true;music();saveBr(null);awake(false);if(location.hash==='#mola')render();if(late>36e5)return;
   if(!$('alarm').open)$('alarm').showModal();clearInterval(ring);let n=0;beep();ring=setInterval(()=>{if(++n>40)clearInterval(ring);else beep()},1500)}
 function hush(){clearInterval(ring);$('alarm').close()}
 $('alarm').addEventListener('close',()=>clearInterval(ring));
-function startBreak(m){quiet=false;audio();const t=T();if(t){if(t.start)put('timer',{...t,acc:el(t),start:null});dock=true}
+function startBreak(m){if(bx){xdock=false;render();return toast('Önce süren denemeyi bitir.')}quiet=false;audio();const t=T();if(t){if(t.start)put('timer',{...t,acc:el(t),start:null});dock=true}
   const bp=rest;rest=null;saveBr({min:m,p:bp,end:Date.now()+m*6e4});awake(true);go('mola');scrollTo(0,0)}
 function breakTick(){if(!br)return;if(br.end&&Date.now()>=br.end)return alarm();
   const c=clock(Math.ceil(left()/1000)*1000),k=$('bclk');if(k&&k.dataset.c!==c){k.dataset.c=c;k.innerHTML=digits(c)}if($('bm'))$('bm').textContent=(br.end?'Kalan ':'Duraklatıldı, ')+c}
@@ -644,7 +679,7 @@ const D={
   renunit(id){box(['renunit',id],'Ünitenin adı',fld('Ünite adı','un',pl(id).name,'required'),'Kaydet',()=>{put(id,strip({...pl(id),name:$('un').value.trim()}));render()})},
   edits(id,sid){const s=pl(id).s.find(x=>x.id===sid);if(!s)return;box(['edits',id,sid],'Etüdü düzenle',fld('Etüt adı','sn',s.n)+fld('Süre, dakika (yalnızca azaltılabilir)','mn',s.min,num.replace('720',s.min)),'Kaydet',()=>{const p=pl(id);put(id,strip({...p,s:p.s.map(x=>x.id===sid?{...x,n:$('sn').value.trim(),min:Math.min(x.min,Math.max(1,Math.round(+$('mn').value)||1))}:x)}));render()},`<button type="button" class="txt" data-a="dels" data-v="${id}" data-s="${sid}">Sil</button>`)},
   wother(g){box(['wother',g],'Listede olmayan ünite',fld('Ünite adı','un','','required'),'Seç',()=>{pickU(g,$('un').value.trim())})},
-  about(){box(['about'],'Etüt evreni','<p><span class="dim">Yapanlar</span><br>Neverloses ve egestrol</p><p><span class="dim">İletişim</span><br><a id="ml" style="color:var(--hot);overflow-wrap:anywhere"></a></p><p class="dim">Claude ile geliştirildi<br>Sürüm 2.6</p>','Tamam',()=>{});dlg.querySelector('.txt').remove();const m=['etutevreni','gmail.com'].join(String.fromCharCode(64));$('ml').textContent=m;$('ml').href='mailto:'+m},
+  about(){box(['about'],'Etüt evreni','<p><span class="dim">Yapanlar</span><br>Neverloses ve egestrol</p><p><span class="dim">İletişim</span><br><a id="ml" style="color:var(--hot);overflow-wrap:anywhere"></a></p><p class="dim">Claude ile geliştirildi<br>Sürüm 2.7</p>','Tamam',()=>{});dlg.querySelector('.txt').remove();const m=['etutevreni','gmail.com'].join(String.fromCharCode(64));$('ml').textContent=m;$('ml').href='mailto:'+m},
   backup(){box(['backup'],'Yedek al','<p class="dim">Bu metni kopyala. Başka bir cihazda "Yedekten yükle" kısmına yapıştırabilir ya da Notlar\'da saklayabilirsin.</p><textarea id="bk" readonly aria-label="Yedek metni"></textarea>','Kopyala',()=>{const v=$('bk');v.select();const p=navigator.clipboard?.writeText(v.value);if(p)p.then(()=>{dlg.close();toast('Yedek kopyalandı.')},()=>{$('dt').textContent='Metni elle kopyala'});else $('dt').textContent='Metni elle kopyala';return 'stay'});
     $('bk').value=JSON.stringify({etutEvreni:1,docs:Object.fromEntries(Object.entries(docs).filter(([i])=>i!=='timer'))})},
   restore(){box(['restore'],'Yedekten yükle','<p class="dim">Yedek metnini yapıştır. Buradaki ilerlemen silinmez, yedektekiler eklenir.</p><textarea id="rs" required aria-label="Yedek metni"></textarea><p id="re" role="alert"></p>','Yükle',()=>{const n=load($('rs').value);if(!n){$('re').textContent='Bu metin okunamadı. Yedeğin tamamını kopyaladığından emin ol.';return 'stay'}skip=true;render();toast('Yedek yüklendi.')})},
@@ -656,7 +691,7 @@ function load(txt){let o;try{o=JSON.parse(txt.trim())}catch{return 0}
   for(const[id,d]of Object.entries(o.docs)){if(!ok(id)||id==='timer'||!d)continue;
     if(d.k==='g'&&(d.u==='tyt'||d.u==='ayt'))put(id,{k:'g',u:d.u,name:nm(d.name),at:+d.at||0,hide:!!d.hide});
     else if(d.k==='d'&&Object.hasOwn(EX,d.a)&&d.r&&+d.t){const r={},c=(v,q)=>Math.max(0,Math.min(q,Math.round(+v)||0));for(const l of EX[d.a].l)if(d.r[l.k]){const D=c(d.r[l.k].d,l.q);r[l.k]={d:D,y:c(d.r[l.k].y,l.q-D)}}
-      put(id,{k:'d',a:d.a,name:nm(d.name)||'Deneme',t:+d.t,at:+d.at||+d.t,r,w:(Array.isArray(d.w)?d.w:[]).filter(w=>w&&r[w.k]&&ok(w.g)).map(w=>({k:w.k,g:w.g,n:nm(w.n),y:c(w.y,80),b:c(w.b,80)}))})}
+      put(id,{k:'d',a:d.a,name:nm(d.name)||'Deneme',t:+d.t,at:+d.at||+d.t,...(d.min>0&&+d.fin?{min:c(d.min,400),plan:c(d.plan,400),fin:+d.fin}:{}),r,w:(Array.isArray(d.w)?d.w:[]).filter(w=>w&&r[w.k]&&ok(w.g)).map(w=>({k:w.k,g:w.g,n:nm(w.n),y:c(w.y,80),b:c(w.b,80)}))})}
     else if(d.k==='p'&&ok(d.g)&&Array.isArray(d.s)){const m=new Map((docs[id]?.s||[]).map(x=>[x.id,x]));
       for(const x of d.s)if(x&&ok(x.id)&&x.min>0&&x.t>0)m.set(x.id,{id:x.id,n:nm(x.n),min:Math.min(720,Math.round(x.min)),t:+x.t,...(x.core?{core:true}:{})});
       put(id,{k:'p',g:d.g,name:nm(d.name)||'Ünite',known:!!d.known,...(+d.knownAt?{knownAt:+d.knownAt}:{}),s:[...m.values()].sort((a,b)=>a.t-b.t),at:+d.at||0})}else continue;n++}
@@ -673,21 +708,31 @@ const A={
   uni(v){if($('first')){const n=$('fn').value;sel.u=v;render();$('fn').value=n}else go(v)},
   pickg(v){const n=$('fn').value;sel.g=v;render();$('fn').value=n},
   target(v){target=+v;app.querySelectorAll('[data-a=target]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===target))},
-  begin(v){if(T()){dock=null;render();return toast('Önce süren etüdü bitir.')}
+  begin(v){if(bx){xdock=false;render();return toast('Önce süren denemeyi bitir.')}if(T()){dock=null;render();return toast('Önce süren etüdü bitir.')}
     audio();rest=null;saveBr(null);awake(false);
     dock=null;put('timer',{k:'t',pid:v,start:Date.now(),acc:0,target,key:uid('k')});render();scrollTo(0,0)},
   pause(){const t=T();if(!t)return render();if(!t.start){audio();saveBr(null);awake(false)}put('timer',t.start?{...t,acc:el(t),start:null}:{...t,start:Date.now()});render()},
   dock(){dock=true;const g=gal(pl(docs.timer.pid).g);go(g?.u||'tyt')},refocus(){dock=null;if(location.hash==='#mola')go(docs.timer.pid);else render();scrollTo(0,0)},
-  newex(){dr={step:'tur',r:{},w:[]};keep();go('analiz')},
+  wbr(){dr.step='brans';dr.u='tyt';dr.r={};dr.w=[];dr.a=null;dr.plan=0;keep();wizard();scrollTo(0,0)},
+  wbu(v){dr.u=v;dr.a=null;dr.plan=0;keep();wizard()},wbm(v,b){dr.a=v;dr.plan=+b.dataset.s;keep();const y=scrollY;wizard();scrollTo(0,y)},
+  xgo(){if(!dr?.plan||!EX[dr.a]?.br)return;if(T()){dock=null;render();return toast('Önce süren etüdü bitir.')}
+    audio();saveBr(null);awake(true);const n=Date.now();saveX({a:dr.a,plan:dr.plan,start:n,end:n+dr.plan*6e4});dr=null;keep();xdock=false;go('deneme');scrollTo(0,0)},
+  xend(){if(!bx)return render();const m=xMin();if(xOver()||bx.ext)return xEnd(m);if(m<1)return toast('Bitirmek için en az 1 dakika geçmeli. İstersen vazgeçebilirsin.');
+    box(['xend'],'Denemeyi bitir',`<p>${mins(m)} çözdün, ${mins(Math.max(1,bx.plan-m))} daha süren var.</p>`,'Bitir',()=>{if(bx)xEnd(xMin())})},
+  xext(){if(!bx)return;clearInterval(ring);if($('xalarm').open)$('xalarm').close();audio();const n=Date.now();saveX({...bx,ext:n-bx.end<3e5?bx.end:n});awake(true);render()},
+  xhush(){$('xalarm').close()},xdock(){xdock=true;go('ana')},xback(){xdock=false;render();scrollTo(0,0)},
+  xcancel(){box(['xcancel'],'Denemeden vazgeç','<p>Bu deneme ve süresi kaydedilmeyecek.</p>','Vazgeç',()=>{saveX(null);awake(false);xdock=false;render()})},
+  dropex(){box(['dropex'],'Analizi sil',`<p>${esc(exName(dr.a))} denemen ve ${mins(dr.min)} süren kaydedilmeyecek.</p>`,'Sil',()=>{dr=null;keep();render()})},
+  newex(){if(dr?.min&&!dr.id){go('analiz');return toast('Önce bu denemenin analizini bitir.')}dr={step:'tur',r:{},w:[]};keep();go('analiz')},
   wtype(v){dr.u=v;if(v==='tyt'){if(dr.a!=='tyt'){dr.r={};dr.w=[]}dr.a='tyt';dr.step='puan'}keep();wizard();if(v==='tyt')scrollTo(0,0)},
   warea(v){if(dr.a!==v){dr.r={};dr.w=[]}dr.a=v;dr.step='puan';keep();wizard();scrollTo(0,0)},
-  wback(){if(dr.step==='unite'){if(dr.i>0)return toUnits(dr.i-1);dr.step='puan'}else if(dr.id){const id=dr.id;dr=null;keep();return go(id)}else dr.step='tur';keep();wizard();scrollTo(0,0)},
+  wback(){if(dr.step==='unite'){if(dr.i>0)return toUnits(dr.i-1);dr.step='puan'}else if(dr.id){const id=dr.id;dr=null;keep();return go(id)}else if(dr.min)return go('deneme');else dr.step='tur';keep();wizard();scrollTo(0,0)},
   wscore(){if(!score())return toast(tot(dr).q?'İşaretli dersleri düzelt.':'En az bir dersin sonucunu yaz.');
     for(const l of EX[dr.a].l){const g=got(dr,l)||{y:0,b:0};for(const m of['y','b'])for(let o=used(l.k,m)-g[m];o>0;o--)dr.w.findLast(w=>w.k===l.k&&w[m]>0)[m]--}dr.w=dr.w.filter(w=>w.y+w.b>0);toUnits(0)},
   wmode(v){dr.m=v;keep();const y=scrollY;wizard();scrollTo(0,y)},wadd(v){pickU(...opt[v])},
   wsub(v,b){const w=dr.w[v];w[b.dataset.s]--;dr.m=b.dataset.s;if(!(w.y+w.b))dr.w.splice(v,1);keep();const y=scrollY;wizard();scrollTo(0,y)},
-  wnext(){if(dr.i<wrongs().length-1)toUnits(dr.i+1);else finishEx()},
-  editex(v){const e=ex(v);dr=JSON.parse(JSON.stringify({id:v,a:e.a,u:e.a==='tyt'?'tyt':'ayt',name:e.name,t:e.t,r:e.r,w:e.w||[],step:'puan'}));keep();go('analiz')},
+  wnext(){if(!dr)return;if(dr.i<wrongs().length-1)toUnits(dr.i+1);else finishEx()},
+  editex(v){if(dr?.min&&!dr.id){go('analiz');return toast('Önce bu denemenin analizini bitir.')}const e=ex(v);dr=JSON.parse(JSON.stringify({id:v,a:e.a,u:uOf(e.a),name:e.name,t:e.t,r:e.r,min:e.min,plan:e.plan,fin:e.fin,w:e.w||[],step:'puan'}));keep();go('analiz')},
   delex(v){const o=docs[v];del(v);go('deneme');toast(o.name+' silindi.',()=>put(v,o))},
   study(v){const w=wk[v],p=findP(w.g,w.n);if(p)return go(p.id);const id=addUnit(w.g,w.n);go(id);toast(w.n+' toz bulutu olarak evrenine eklendi.')},
   wk(v){off=+v;app.querySelectorAll('[data-a=wk]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===off));make()},
@@ -733,7 +778,7 @@ if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 if('serviceWorker' in navigator){
   const sw=navigator.serviceWorker,had=!!sw.controller;let fresh=false,done=false;
   // yeni sürüm inince yenile; süren etüt, mola veya açık pencere varsa bekle
-  const go=()=>{if(!fresh||done||document.querySelector('dialog[open],#clk,#mini,#fn,#draft'))return;try{if(localStorage.getItem('etut-mola'))return}catch{}done=true;location.reload()};
+  const go=()=>{if(!fresh||done||document.querySelector('dialog[open],#clk,#mini,#fn,#draft,#xclk'))return;try{if(localStorage.getItem('etut-mola')||localStorage.getItem('etut-brans'))return}catch{}done=true;location.reload()};
   sw.addEventListener('controllerchange',()=>{if(had){fresh=true;go()}});setInterval(go,3000);
   sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});
 }
