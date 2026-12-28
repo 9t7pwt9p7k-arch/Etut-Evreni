@@ -89,11 +89,11 @@ button.col{background:none;border-radius:10px;padding:4px 0;display:grid;grid-te
 .month{touch-action:pan-x pan-y;overscroll-behavior:none;display:flex;overflow-x:auto;gap:2px;margin-top:12px;padding-bottom:6px}.month .col{flex:1 0 44px;grid-template-rows:20px 110px 22px}
 #st .head{align-items:center}.streak{width:100%;display:grid;gap:2px;justify-items:center}.streak svg{width:min(320px,100%);height:auto;overflow:visible}.streak text{font-size:13px;fill:var(--dim);text-anchor:middle}
 #stage.sm{height:min(24vh,220px)}
-.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:20px 0 18px;flex:1;align-content:start}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0 18px;flex:1;align-content:start}
 .sat{width:100%;max-width:390px;margin:9px auto 0;text-align:center}.sat svg{display:block;width:100%;height:auto;overflow:visible;animation:float 9s ease-in-out infinite}.sat p{color:var(--dim);font-size:14px;margin-top:3px}@media(min-width:1060px){.sat{position:absolute;top:1px;left:0;right:0}.sat+.hub{margin-top:76px;align-content:end;padding-bottom:45px}}@keyframes float{50%{transform:translateY(-3px) rotate(-.6deg)}}
 .sat .n{font:400 22px Unbounded,Figtree,sans-serif;fill:#f0eadc;text-anchor:middle}.sat .l{font:500 13px Figtree,sans-serif;fill:#c3cbc4;text-anchor:middle}
-.hub button{background:var(--up);border-radius:26px;padding:0 0 18px;overflow:hidden;line-height:1.35}.hub canvas{display:block;width:100%;height:clamp(135px,22vh,280px);background:#050505}
-.hub b{display:block;font:400 21px Unbounded,Figtree,sans-serif;margin:16px 14px 5px}.hub span{display:block;color:var(--dim);padding:0 14px;font-size:15px}
+.hub button{display:flex;flex-direction:column;background:var(--up);border-radius:26px;padding:0 0 18px;overflow:hidden;line-height:1.35}.hub canvas{flex:none;display:block;width:100%;height:clamp(135px,22vh,280px);background:#050505}
+.hub b{display:block;font:400 clamp(16px,1.75vw,21px) Unbounded,Figtree,sans-serif;margin:16px 14px 5px}.hub span{display:block;color:var(--dim);padding:0 14px;font-size:15px}
 .wrap{width:100%;max-width:640px;margin:0 auto}.wrap>*+*{margin-top:16px}
 .sc{display:grid;grid-template-columns:minmax(0,1fr) 68px 68px 44px;gap:8px 10px;align-items:center}.sc>small{color:var(--dim);font-size:14px;text-align:center}.sc input{text-align:center;padding:8px 4px}.sc b{font-weight:600}.sc b small{display:block;font-weight:400;color:var(--dim);font-size:14px}.sc span{text-align:center;color:var(--dim)}.sc .bad{grid-column:1/-1;font-size:14px;color:var(--hot)}
 input[aria-invalid=true]{border-color:var(--hot)!important}
@@ -101,6 +101,14 @@ input[aria-invalid=true]{border-color:var(--hot)!important}
 .left{justify-content:start!important}.opt button sup{font-size:13px;margin-left:5px;font-weight:600}.opt .has{border-color:var(--hot);color:var(--hot)}
 .bar{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--hot);border-radius:5px}.bar i.y{float:left;border-radius:0}.bar i.b{float:left;background:#8d8778;border-radius:0}
 .log li.bl{flex-wrap:wrap;padding:14px 0}.bl>div:first-child{flex:1 1 200px}.bl .chips{flex:none;justify-content:start}.row{display:block;width:100%;text-align:left;background:none;border-radius:0;border-top:1px solid var(--line);padding:12px 0}.row>span{display:flex;justify-content:space-between;gap:12px}.row small{color:var(--dim);font-size:14px;display:block}.row em{font-style:normal;font-weight:600;flex:none}
+@media(max-width:699px){.hub{grid-template-columns:1fr;gap:12px}.hub button{display:grid;grid-template-columns:116px 1fr;align-content:center;text-align:left;padding:0;min-height:108px}.hub canvas{grid-row:1/4;width:116px;height:108px}.hub b{font-size:17px;margin:13px 12px 3px 14px;align-self:end}.hub span{padding:0 12px 0 14px;font-size:14px}.hub span:last-child{padding-bottom:12px}}
+.foto{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:16px;background:#fff;border:1px solid var(--line)}.yok{display:grid;place-items:center;min-height:140px;border:1.5px dashed var(--line);border-radius:16px;color:var(--dim);padding:16px;text-align:center}
+.pick{display:grid;place-items:center;text-align:center;gap:4px;min-height:130px;border:1.5px dashed var(--line);border-radius:20px;cursor:pointer;color:var(--hot);font-weight:600;padding:16px}.pick small{color:var(--dim);font-weight:400;font-size:14px}.pick:focus-within{outline:2px solid var(--hot)}.pick input{position:absolute;opacity:0;width:1px!important;height:1px;min-height:0!important}
+.crop{position:relative;width:max-content;max-width:100%;margin-inline:auto;touch-action:none}.crop canvas{display:block;max-width:100%;max-height:56vh;border-radius:6px}.crop i{position:absolute;border:2px solid var(--hot);box-shadow:0 0 0 9999px #000a;touch-action:none;cursor:move}.crop{overflow:hidden}.crop u{position:absolute;width:44px;height:44px;margin:-22px;display:grid;place-items:center;touch-action:none;text-decoration:none}.crop u::after{content:"";width:20px;height:20px;border-radius:50%;background:var(--hot);border:3px solid #000}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}.thumbs button{padding:0;border-radius:14px;overflow:hidden;text-align:left;line-height:1.3}.thumbs .th{display:block;width:100%;height:110px;object-fit:contain;background:#fff}.thumbs span{display:block;padding:7px 10px;font-size:14px;color:var(--dim)}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.opts button{min-height:58px;padding:0;border-radius:16px;font:400 20px Unbounded,Figtree,sans-serif}.opts button:disabled{cursor:default}.opts .ok{background:#93bfb6;color:#0b1f1b}.opts .no{background:none;border:1.5px solid var(--hot);color:var(--hot);text-decoration:line-through}.opts .dimmed{opacity:.4}.kac{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.kac b{font-weight:600}.kac span{color:var(--dim);font-size:14px}
+.ans{background:var(--up);border-radius:18px;padding:14px;text-align:center}.ans b{display:block;font:400 30px Unbounded,Figtree,sans-serif;overflow-wrap:anywhere}.ans span{color:var(--dim);font-size:14px}
+#zoom{width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;padding:0;background:#000;overflow:auto;touch-action:pan-x pan-y}#zoom img{display:block;width:100%;margin:auto}#zoom.big img{width:220%;max-width:none}#zoom .bar2{position:fixed;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:10px}
 #stage{display:block;width:100%;height:clamp(250px,44vh,440px)}
 .mid{text-align:center;justify-items:center;display:grid;gap:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -128,6 +136,7 @@ dialog::backdrop{background:#000b}dialog form{display:grid;gap:14px}dialog .chip
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <dialog id="alarm" aria-labelledby="at"><h2 id="at">Mola bitti</h2><p class="dim" style="margin:10px 0 18px">Hazırsan yeni bir etüde başlayabilirsin.</p><div class="end"><button class="go" data-a="hush">Alarmı kapat</button></div></dialog>
 <dialog id="xalarm" aria-labelledby="xt2"><h2 id="xt2">Süre doldu</h2><p class="dim" style="margin:10px 0 18px">Denemeyi bitirebilir ya da ek süreyle çözmeye devam edebilirsin.</p><div class="end"><button class="txt" data-a="xhush">Alarmı kapat</button><button data-a="xext" style="background:var(--bg)">Ek süre</button><button class="go" data-a="xend">Denemeyi bitir</button></div></dialog>
+<dialog id="zoom" aria-label="Soru fotoğrafı"></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -405,6 +414,11 @@ function render(){
   else if(h==='deneme')exList();
   else if(h==='analiz')wizard();
   else if(ex(h))exView(ex(h));
+  else if(h==='defter')yHome();
+  else if(h==='yekle')yForm();
+  else if(h==='tekrar')yReview();
+  else if(h.startsWith('yd-')&&gal(h.slice(3)))yList(gal(h.slice(3)));
+  else if(yq(h))yView(yq(h));
   else if(h==='yeni')start();
   else if(p)planetView(p);
   else if(g&&!g.hide)galaxyView(g);
@@ -412,7 +426,7 @@ function render(){
   else universe(h==='ayt'?'ayt':'tyt');
   if(bx&&xdock&&!$('xmini')){const b=document.createElement('button');b.className='go';b.dataset.a='xback';b.id='xmini';b.style.cssText='position:sticky;bottom:14px;margin-top:20px;align-self:center;z-index:2';app.append(b);xTick()}
   if(t&&dock&&!(bx&&!xdock)){const b=document.createElement('button');b.className='go';b.dataset.a='refocus';b.id='mini';b.style.cssText='position:sticky;bottom:14px;margin-top:20px;align-self:center';b.textContent='Süren etüt';app.append(b)}
-  if(h!=='mola')quiet=false;music();sync();tick();if(h==='menu'&&!$('xclk')||$('clk'))snug('#stage');frame(performance.now(),true)}
+  if(h!=='mola')quiet=false;music();sync();tick();if(h==='menu'&&!$('xclk')||$('clk'))snug('#stage');frame(performance.now(),true);remindCheck()}
 
 const SHIP=`<svg viewBox="0 0 80 80" aria-hidden="true"><g transform="rotate(28 40 40)">
 <path d="M34 64q-3 7 1 13 2-4 2-4 1 5 3 7 2-2 3-7 0 0 2 4 4-6 1-13z" fill="#e0a08c"/><path d="M37 64q-1 5 3 9 4-4 3-9z" fill="#f3dfb4"/>
@@ -452,14 +466,16 @@ setInterval(()=>countdown(),1000);
 /* ana ekranlar tek ekrana sığsın: taşma kadar görseli küçült */
 function snug(sel){const e=$('scr'),L=[...app.querySelectorAll(sel)];if(!L.length)return;L.forEach(c=>c.style.height='');const rows=new Set(L.map(c=>Math.round(c.getBoundingClientRect().top))).size,o=e.scrollHeight-e.clientHeight;if(o>0)L.forEach(c=>c.style.height=Math.max(64,c.clientHeight-Math.ceil(o/rows)-1)+'px')}
 function hub(){
-  document.body.dataset.u='tyt';const ps=planets(),k=streak(),e=exams(),l=e[0];
+  document.body.dataset.u='tyt';const ps=planets(),k=streak(),e=exams(),l=e[0],Y=yAll();
   app.innerHTML=`<button class="ship" data-a="about" aria-label="Hakkında" title="Hakkında">${SHIP}</button><h1 style="padding:22px 96px 0 0">Etüt evreni</h1>
   <div class="sat"><div id="cd" role="timer">${SAT}</div><p id="cdt"></p></div>
   <div class="hub"><button data-a="open" data-v="menu"><canvas id="h1"></canvas><b>Evrenim</b><span>${ps.length?count(ps):'Kronometre, gezegenler ve uydular'}</span><span>${k.n?k.n+' günlük seri':'Bugün 1 dakika ile seri başlat'}</span></button>
-  <button data-a="open" data-v="deneme"><canvas id="h2"></canvas><b>Deneme analizcisi</b><span>${l?'Son: '+esc(l.name)+', '+nf(tot(l).net)+' net':'TYT ve AYT denemelerini ders ders incele'}</span><span>${e.length?e.length+' deneme':'Yanlışların hangi ünitede, gör'}</span></button></div>
+  <button data-a="open" data-v="deneme"><canvas id="h2"></canvas><b>Deneme analizcisi</b><span>${l?'Son: '+esc(l.name)+', '+nf(tot(l).net)+' net':'TYT ve AYT denemelerini ders ders incele'}</span><span>${e.length?e.length+' deneme':'Yanlışların hangi ünitede, gör'}</span></button>
+  <button data-a="open" data-v="defter"><canvas id="h3"></canvas><b>Yanlış defteri</b><span>${Y.length?Y.length+' soru':'Yanlış sorularını fotoğrafla'}</span><span>${Y.length?ySum(Y):'Sonra yeniden çöz'}</span></button></div>
   <div class="acts chips" style="margin-top:0"><button data-a="backup">Yedek al</button><button data-a="restore">Yedekten yükle</button></div><p id="sync" style="margin-top:14px;text-align:center"></p>`;
   sync();countdown(true);snug('.hub canvas');{const[x,w,h]=fit($('h1')),f=ps.filter(p=>formed(p)&&!faded(p)).sort((a,b)=>lastAt(b)-lastAt(a))[0];if(f)world(x,w,h,f,1);else dust(x,w/2,h/2,Math.min(w*.31,h*.4),11,0,0)}
-  {const[x,w,h]=fit($('h2'));comet(x,w,h,.75,1)}}
+  {const[x,w,h]=fit($('h2'));comet(x,w,h,.75,1)}
+  {const[x,w,h]=fit($('h3'));hole(x,w,h,1)}}
 
 /* ---- Deneme analizcisi ---- */
 const ex=id=>docs[id]?.k==='d'&&EX[docs[id].a]?{id,...docs[id]}:null;
@@ -491,6 +507,7 @@ function exView(e){
   app.innerHTML=`<button class="txt back" data-a="open" data-v="deneme">‹ Denemelerim</button><div class="wrap"><canvas id="stage" class="sm" role="img" aria-label="Denemenin kuyruklu yıldızı"></canvas><h1>${esc(e.name)}</h1><p class="dim">${exName(e.a)}, ${dt(e.t)}${pr?'. '+esc(pr.name)+' denemesine göre '+(df?nf(Math.abs(df))+' net '+(df>0?'fazla':'az'):'aynı net'):''}${e.min?`<br>Süre: ${mins(e.min)}${e.min>e.plan?' ('+e.plan+' dk + '+(e.min-e.plan)+' dk ek süre)':e.min<e.plan?', '+(e.plan-e.min)+' dk erken bitti':''}`:''}</p>
   ${totBox(t)}<section style="margin-top:26px"><h2>Ders ders</h2><ul class="log">${EX[e.a].l.map(l=>{const g=got(e,l);return g?`<li><div>${l.n}<small>${g.d} doğru, ${g.y} yanlış, ${g.b} boş</small><span class="bar"><i style="width:${Math.max(0,g.net)/l.q*100}%"></i></span></div><b>${nf(g.net)}<span class="dim" style="font-weight:400"> / ${l.q}</span></b></li>`:''}).join('')}</ul></section>
   <section style="margin-top:26px"><h2>Dönmen gereken üniteler</h2>${w.length?weakBox(w,99):`<p class="dim" style="margin-top:6px">${t.y+t.b?'Henüz ünite seçmedin.':'Yanlışın da boşun da yok.'}</p>`}${un>0&&w.length?`<p class="dim" style="font-size:14px;margin-top:8px">${un} sorunun ünitesi seçilmedi.</p>`:''}</section>
+  ${t.y+t.b?`<button class="big" data-a="yfrom" data-v="${esc(e.id)}" style="margin-top:20px">Yanlışlarını deftere ekle<small>Fotoğrafını çek, sonra yeniden çöz</small></button>`:''}
   <div class="acts"><button data-a="editex" data-v="${esc(e.id)}">Düzenle</button><button data-a="delex" data-v="${esc(e.id)}">Denemeyi sil</button></div></div>`;
   scene=(x,w,h,s)=>comet(x,w,h,t.q?Math.max(0,t.net/t.q):0,s)}
 
@@ -560,6 +577,133 @@ function stats(){const el=$('st');if(!el)return;const N=month?30:7,L=Array.from(
 
 function streakBox(){const k=streak(),Y=[34,16,28,10,30,14,24],X=i=>22+i*46,on=Y.map((_,i)=>active(6-i)),ok=Y.map((_,i)=>on[i]||k.off.has(6-i));
   return`<div class="streak"><p><b>${k.n?k.n+' günlük seri':'Yeni bir seri başlat'}</b></p><svg viewBox="0 0 320 66" role="img" aria-label="Son yedi günün ${on.filter(Boolean).length} gününde çalıştın">${Y.map((y,i)=>i&&ok[i]&&ok[i-1]?`<line x1="${X(i-1)}" y1="${Y[i-1]}" x2="${X(i)}" y2="${y}" stroke="var(--hot)" stroke-opacity=".6"/>`:'').join('')}${Y.map((y,i)=>on[i]?`<path d="M${X(i)} ${y-9}l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z" fill="var(--hot)"/>`:k.off.has(6-i)?`<circle cx="${X(i)}" cy="${y}" r="7" fill="#000"/><path d="M${X(i)+2} ${y-6}a6.200 6.200 0 1 0 4 8.500a5 5 0 0 1-4-8.500z" fill="var(--ink)"/>`:`<circle cx="${X(i)}" cy="${y}" r="3" fill="none" stroke="var(--dim)"/>`).join('')}${Y.map((_,i)=>`<text x="${X(i)}" y="62">${ago(6-i).toLocaleDateString('tr',{weekday:'short'})}</text>`).join('')}</svg><p class="dim" style="font-size:14px">${k.today?'Bugün seriyi korudun.':k.n&&!k.free?'Seriyi korumak için bugün 1 dakika çalış ya da deneme analizi yap.':'Bugün 1 dakika çalış ya da deneme analizi yap.'}${k.n?k.free?' Bu hafta 1 izin günün var.':' Bu haftaki izin gününü kullandın.':''}</p></div>`}
+
+/* ---- Yanlış defteri ---- */
+/* fotoğraf deposu: Claude'da oyunun dosya alanı (a:), diğer yerde cihaz (l:) */
+let assets=null,assetsP=null;const urls=new Map();
+const idb=()=>new Promise((ok,no)=>{const q=indexedDB.open('etut-foto',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const idbDo=async(mode,fn)=>{const d=await idb();try{return await new Promise((ok,no)=>{const t=d.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no(t.error)})}finally{d.close()}};
+const foto={
+  async put(b){if(window.claude?.use){assets??=await Promise.race([assetsP,new Promise(z=>setTimeout(()=>z(null),10000))]);if(assets){const u=await assets.upload(b,{type:'image/jpeg'});return'a:'+u.id}}
+    const id=uid('f'),buf=await b.arrayBuffer();await idbDo('readwrite',o=>o.put(buf,id));return'l:'+id},
+  async url(ref){if(!ref)return null;if(ref[0]==='a')return window.claude?.use?'/_blob/'+encodeURIComponent(ref.slice(2)):null;if(urls.has(ref))return urls.get(ref);
+    try{const b=await idbDo('readonly',o=>o.get(ref.slice(2)));if(!b)return null;const u=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));urls.set(ref,u);return u}catch{return null}},
+  async blob(ref){const u=await foto.url(ref);if(!u)return null;try{const q=await fetch(u);return q.ok?await q.blob():null}catch{return null}},
+  async del(ref){try{if(ref[0]==='a')await assets?.delete(ref.slice(2));else{await idbDo('readwrite',o=>o.delete(ref.slice(2)));const u=urls.get(ref);if(u){URL.revokeObjectURL(u);urls.delete(ref)}}}catch{}}};
+/* data-foto taşıyan kutuları doldur */
+function fill(){app.querySelectorAll('[data-foto]').forEach(async e=>{const ref=e.dataset.foto,th=e.classList.contains('th');e.removeAttribute('data-foto');const u=await foto.url(ref),yok=()=>{const d=document.createElement('div');d.className='yok'+(th?' th':'');d.textContent=th?'Fotoğraf yok':'Bu sorunun fotoğrafı bu cihazda yok.';e.replaceWith(d)};if(!u)return yok();e.onerror=yok;e.src=u})}
+const yq=id=>docs[id]?.k==='y'?{id,...docs[id]}:null;
+const yAll=()=>Object.keys(docs).map(yq).filter(Boolean).sort((a,b)=>b.at-a.at);
+/* dog = kaç kez doğru çözüldü; en az çözülenler önce gelir */
+const yN=q=>q.dog||0,yZero=L=>L.filter(q=>!yN(q)).length;
+const yInfo=q=>yN(q)?yN(q)+' kez çözüldü':'Henüz çözülmedi';
+const ySum=L=>{const z=yZero(L);return z?z+' tanesi henüz çözülmedi':'Hepsi en az '+Math.min(...L.map(yN))+' kez çözüldü'};
+function hole(x,w,h,t){const R=Math.min(w,h)*.2,cx=w/2,cy=h/2,r=rnd(12);x.save();x.translate(cx,cy);x.rotate(-.22);
+  x.globalAlpha=.55;x.drawImage(puff('#e0a08c'),-R*3,-R*1.9,R*6,R*3.8);x.globalAlpha=1;
+  const half=k=>{const q=rnd(12);for(let i=0;i<420;i++){const d=1.25+Math.pow(q(),1.5)*1.75,a=((q()*TAU+t*.5/d)%TAU+TAU)%TAU,z=q();if((Math.sin(a)<0)!==k)continue;x.globalAlpha=(1-(d-1.25)/1.9)*(.35+z*.6);x.fillStyle=z>.6?'#fbeed2':z>.25?'#e0a08c':'#93bfb6';disc(x,Math.cos(a)*d*R,Math.sin(a)*d*R*.3,.5+z*R*.028)}x.globalAlpha=1};
+  half(true);let g=x.createRadialGradient(0,0,R*.96,0,0,R*1.35);g.addColorStop(0,'#fbeed2');g.addColorStop(.25,'#e0a08c99');g.addColorStop(1,'#e0a08c00');x.fillStyle=g;disc(x,0,0,R*1.35);x.fillStyle='#000';disc(x,0,0,R);half(false);x.restore()}
+function yHome(){
+  document.body.dataset.u='tyt';const A0=yAll(),by={};A0.forEach(q=>(by[q.g]??=[]).push(q));
+  app.innerHTML=`<button class="txt back" data-a="open" data-v="ana">‹ Ana ekran</button><div class="wrap">${A0.length?'':'<canvas id="stage" class="sm" role="img" aria-label="Kara delik"></canvas>'}<h1>Yanlış defteri</h1>
+  <p class="dim">${A0.length?`${A0.length} soru. ${ySum(A0)}.`:'Yanlış yaptığın sorunun fotoğrafını ünitesiyle ve cevabıyla ekle. Birikince kağıtta yeniden çöz, cevabını buradan kontrol et.'}</p>
+  ${A0.length?'<button class="go big" data-a="open" data-v="tekrar">Yanlışlarını gözden geçir</button><button class="big" data-a="yadd">Yanlış ekle</button>':'<button class="go big" data-a="yadd">İlk yanlışını ekle</button>'}
+  ${['tyt','ayt'].map(u=>{const G=Object.keys(by).map(gal).filter(g=>g?.u===u);return G.length?`<section style="margin-top:26px"><h2 style="margin-bottom:10px">${u.toUpperCase()}</h2>${G.map(g=>{const L=by[g.id],o=L.length-yZero(L);return`<button class="row" data-a="open" data-v="yd-${esc(g.id)}"><span><span>${esc(g.name)}<small>${new Set(L.map(q=>q.n)).size} ünite, ${ySum(L)}</small></span><em>${L.length} soru</em></span><span class="bar"><i style="width:${o/L.length*100}%"></i></span></button>`}).join('')}</section>`:''}).join('')}
+  <section style="margin-top:28px"><h2>Fotoğraflı yedek</h2><p class="dim" style="font-size:15px;margin-top:5px">${window.claude?.use?'Fotoğrafların oyunun Claude alanında saklanıyor.':'Fotoğrafların yalnızca bu cihazda duruyor.'} Ana ekrandaki metin yedeği soruları içermez, onları buradan dosya olarak yedekle.</p><div class="acts" style="margin-top:12px">${A0.length?'<button data-a="yexp">Dosya olarak yedekle</button>':''}<label class="pickb" style="width:auto;display:inline-grid"><input type="file" id="yimp" accept=".json,.txt,application/json,text/plain" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"><span style="background:var(--up);border-radius:22px;min-height:44px;padding:10px 18px;cursor:pointer">Yedek dosyası yükle</span></label></div></section></div>`;
+  scene=(x,w,h,t)=>hole(x,w,h,t)}
+function yList(g){
+  document.body.dataset.u=g.u;const L=yAll().filter(q=>q.g===g.id),by={};L.forEach(q=>(by[q.n]??=[]).push(q));
+  app.innerHTML=`<button class="txt back" data-a="open" data-v="defter">‹ Yanlış defteri</button><div class="wrap" style="max-width:860px"><h1>${esc(g.name)}</h1><p class="dim">${L.length} soru. ${ySum(L)}.</p><button class="go big" data-a="yrev" data-v="${esc(g.id)}">Bu dersten çöz</button>
+  ${Object.keys(by).sort((a,b)=>a.localeCompare(b,'tr')).map(n=>`<section style="margin-top:24px"><h2>${esc(n)}</h2><div class="thumbs">${by[n].map(q=>`<button data-a="open" data-v="${esc(q.id)}" aria-label="${esc(n)} sorusu, ${yInfo(q)}"><img class="th" alt="" data-foto="${esc(q.img)}"><span>${yInfo(q)}</span></button>`).join('')}</div></section>`).join('')}</div>`;fill()}
+const photo=q=>`<img class="foto" alt="${esc(q.n)} sorusu, büyütmek için dokun" data-a="yzoom" data-foto="${esc(q.img)}">`;
+/* çözme alanı: önce işaretle, çözemezsen cevabı göster. Yalnızca ilk işaretleme sayılır */
+let st=null;
+const harf=c=>/^[A-E]$/.test(c),duz=v=>String(v).toLocaleLowerCase('tr').replace(/\s+/g,'').replace(/,/g,'.');
+function solve(q){if(st?.id!==q.id)st={id:q.id,no:[],don:'',val:''};const h=harf(q.c),end=st.don==='ok'||st.don==='show',n=yN(q);
+  return`<div class="kac"><b>${n?n+' kez doğru çözdün':'Henüz doğru çözmedin'}</b><span>${q.top?q.top+' deneme':'İlk deneme'}</span></div>${photo(q)}
+  ${h?`<div class="opts" role="group" aria-label="Cevabın">${[...'ABCDE'].map(c=>{const k=end&&c===q.c?'ok':st.no.includes(c)?'no':end?'dimmed':'';return`<button data-a="sopt" data-v="${c}" class="${k}" ${end||st.no.includes(c)?'disabled':''} aria-label="${c}${k==='ok'?', doğru cevap':k==='no'?', yanlış':''}">${c}</button>`}).join('')}</div>`
+  :end||st.don==='sor'?`<div class="ans"><span>Doğru cevap</span><b>${esc(q.c)}</b>${st.val?`<span>Senin cevabın: ${esc(st.val)}</span>`:''}</div>`:`<div style="display:grid;grid-template-columns:1fr auto;gap:10px"><input id="sval" aria-label="Cevabın" maxlength="120" autocomplete="off" placeholder="Cevabını yaz" value="${esc(st.val)}"><button data-a="stxt">Kontrol et</button></div>`}
+  <p role="status" style="text-align:center">${st.don==='ok'?(st.no.length?'<b>Doğru.</b> İlk işaretlemede olmadığı için sayılmadı.':'<b>Doğru!</b> Bu soruyu '+n+' kez çözmüş oldun.'):st.don==='show'?(h?'Doğru cevap <b>'+q.c+'</b>. Bu soru yeniden karşına çıkacak.':'Bu soru yeniden karşına çıkacak.'):st.don==='sor'?'Cevabın farklı görünüyor. Aynı anlama mı geliyor?':st.no.length?'<b>Yanlış.</b> Tekrar dene ya da cevabı göster.':'<span class="dim">Kağıdında çöz, sonra cevabını işaretle.</span>'}</p>
+  ${st.don==='sor'?'<div class="two"><button class="big" data-a="sself" data-v="0">Yanlış yaptım</button><button class="big go" data-a="sself" data-v="1">Evet, doğru</button></div>':end?'':'<button class="big" data-a="sshow">Cevabı göster<small>Çözemediysen</small></button>'}`}
+/* her açılışta tek kayıt: doğru ise sayaç artar */
+function yMark(ok){if(st.rec)return;st.rec=1;const q=docs[st.id];if(q)put(st.id,{...q,t:Date.now(),top:(q.top||0)+1,dog:(q.dog||0)+(ok?1:0)});if(ses&&ses.id===st.id){ses.tr[st.id]=(ses.tr[st.id]||0)+1;ok?ses.ok++:ses.bad++}}
+const sRe=()=>{const y=$('scr').scrollTop;scene=null;render();$('scr').scrollTo(0,y)};
+function yView(q){
+  const g=gal(q.g);document.body.dataset.u=g?.u||'tyt';
+  app.innerHTML=`<button class="txt back" data-a="open" data-v="yd-${esc(q.g)}">‹ ${esc(g?.name||'Ders')}</button><div class="wrap"><h1>${esc(q.n)}</h1><p class="dim">${dt(q.at)} tarihinde eklendi</p>${solve(q)}
+  <div class="acts"><button data-a="yedit" data-v="${esc(q.id)}">Düzenle</button><button data-a="ydel" data-v="${esc(q.id)}">Soruyu sil</button></div></div>`;fill()}
+
+/* ekleme: fotoğraf seç, kırp, ünite ve cevap */
+let ny=null,yw=null,ycr=[0,0,1,1],ybusy=false;
+const yUnits=g=>{const G=gal(g),n=[...(G?.tips||[])];for(const x of[...planets(g).map(p=>p.name),...yAll().filter(q=>q.g===g).map(q=>q.n),ny?.n||''])if(x&&!n.some(y=>same(x,y)))n.push(x);return n};
+async function yOpen(file){const u=URL.createObjectURL(file);try{const i=await new Promise((ok,no)=>{const z=new Image();z.onload=()=>ok(z);z.onerror=no;z.src=u}),k=Math.min(1,2200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);yw=c;ycr=[0,0,1,1];return true}catch{return false}finally{URL.revokeObjectURL(u)}}
+async function yNext(){while(ny?.q.length){const f=ny.q.shift();ny.no++;if(await yOpen(f)){ny.step='kirp';ny.blob=null;return true}toast('Bir dosya fotoğraf olarak açılamadı, atlandı.')}return false}
+function yForm(){
+  if(!ny)ny={u:'tyt',g:'',n:'',c:'',q:[],no:0,all:0,step:'sec'};document.body.dataset.u=ny.u;const back=ny.id?ny.id:'defter';
+  const top=t=>`<button class="txt back" id="draft" data-a="yquit" data-v="${esc(back)}">‹ ${ny.id?'Vazgeç':'Yanlış defteri'}</button><div class="wrap start" style="max-width:640px;margin:0 auto">${t}</div>`,cnt=ny.all>1?`<p class="dim">Fotoğraf ${ny.no} / ${ny.all}</p>`:'';
+  if(ny.step==='sec'){app.innerHTML=top(`<h1>Yanlış ekle</h1><label class="pick"><input type="file" id="yfile" accept="image/*" multiple>Fotoğraf çek ya da seç<small>Birden çok fotoğraf seçebilirsin</small></label><p class="dim" style="font-size:15px">Sorunun üstüne yazdığın çözüm görünmesin istersen önce sil ya da kapat. Bir sonraki adımda yalnızca soruyu kırpabilirsin.</p>`);return}
+  if(ny.step==='kirp'){app.innerHTML=top(`${cnt}<h1>Soruyu kırp</h1><p class="dim">Köşeleri sürükle, yalnızca soru kalsın.</p><div class="crop" id="crop"></div><div class="chips"><button data-a="yrot">Döndür</button><button class="go" data-a="ycut">Devam et</button></div>`);
+    const b=$('crop');b.append(yw);const box=document.createElement('i'),H=[0,1,2,3].map(k=>{const u=document.createElement('u');u.dataset.k=k;return u});b.append(box,...H);
+    const lay=()=>{const[a,c,d,e]=ycr;box.style.cssText=`left:${a*100}%;top:${c*100}%;width:${(d-a)*100}%;height:${(e-c)*100}%`;H.forEach((u,k)=>{u.style.left=ycr[k%2?2:0]*100+'%';u.style.top=ycr[k>1?3:1]*100+'%'})};lay();
+    b.style.overflow='hidden';let m=null;b.onpointerdown=e=>{const u=e.target.closest('u'),R=b.getBoundingClientRect(),px=(e.clientX-R.left)/R.width,py=(e.clientY-R.top)/R.height;m={k:u?+u.dataset.k:e.target===box?9:null,px,py,c:[...ycr],R};if(m.k==null){m=null;return}b.setPointerCapture(e.pointerId);e.preventDefault()};
+    b.onpointermove=e=>{if(!m)return;const dx=(e.clientX-m.R.left)/m.R.width-m.px,dy=(e.clientY-m.R.top)/m.R.height-m.py,cl=(v,a,z)=>Math.max(a,Math.min(z,v)),o=m.c,mn=.08;
+      if(m.k===9){const X=cl(dx,-o[0],1-o[2]),Y=cl(dy,-o[1],1-o[3]);ycr=[o[0]+X,o[1]+Y,o[2]+X,o[3]+Y]}else{const n=[...o];if(m.k%2)n[2]=cl(o[2]+dx,o[0]+mn,1);else n[0]=cl(o[0]+dx,0,o[2]-mn);if(m.k>1)n[3]=cl(o[3]+dy,o[1]+mn,1);else n[1]=cl(o[1]+dy,0,o[3]-mn);ycr=n}lay()};
+    b.onpointerup=b.onpointercancel=()=>{m=null};return}
+  const G=gals().filter(g=>g.u===ny.u&&(!g.hide||g.id==='ayt-ydt')),U=ny.g?yUnits(ny.g):[];
+  app.innerHTML=top(`${cnt}<h1>${ny.id?'Soruyu düzenle':'Ünitesi ve cevabı'}</h1>${ny.id?`<img class="foto" style="max-height:30vh" alt="Soru" data-foto="${esc(ny.img)}">`:`<img class="foto" style="max-height:30vh" alt="Kırpılan soru" src="${ny.url}">`}
+  <div class="uni" style="max-width:none;margin-bottom:0" role="group" aria-label="Sınav">${['tyt','ayt'].map(k=>`<button data-a="yu" data-v="${k}" aria-pressed="${ny.u===k}">${k.toUpperCase()}</button>`).join('')}</div>
+  <h2 style="font-size:16px">Ders</h2><div class="chips left" style="margin-top:8px">${G.map(g=>`<button data-a="yg" data-v="${esc(g.id)}" aria-pressed="${ny.g===g.id}">${esc(g.name)}</button>`).join('')}</div>
+  ${ny.g?`<h2 style="font-size:16px">Ünite</h2><div class="chips left" style="margin-top:8px">${U.map((n,i)=>`<button data-a="yn" data-v="${i}" aria-pressed="${same(n,ny.n||'')}">${esc(n)}</button>`).join('')}<button data-a="yother">+ Listede yok</button></div>`:''}
+  <h2 style="font-size:16px">Doğru cevap</h2><div class="chips left" style="margin-top:8px">${[...'ABCDE'].map(c=>`<button data-a="yc" data-v="${c}" aria-pressed="${ny.c===c}" style="min-width:52px">${c}</button>`).join('')}</div>
+  <label>Ya da cevabı yaz<input id="yans" maxlength="120" autocomplete="off" value="${esc(ny.c.length>1||!'ABCDE'.includes(ny.c)?ny.c:'')}" placeholder="Örneğin 24 ya da kısa bir not"></label>
+  <button class="go big" data-a="ysave" id="ysave">${ny.id?'Kaydet':ny.q.length?'Kaydet, sıradaki fotoğrafa geç':'Kaydet'}</button>`);fill()}
+
+/* gözden geçirme */
+let ses=null,rv={u:'',g:'',n:''};
+function yReview(){
+  const A0=yAll();if(!A0.length)return yHome();
+  if(!ses){
+    const us=['tyt','ayt'].filter(u=>A0.some(q=>gal(q.g)?.u===u));if(!us.includes(rv.u)){rv.u=us[0]||'tyt';rv.g=''}
+    const G=[...new Set(A0.map(q=>q.g))].map(gal).filter(g=>g?.u===rv.u);if(!G.some(g=>g.id===rv.g)){rv.g=G[0]?.id||'';rv.n=''}
+    const D=A0.filter(q=>q.g===rv.g),N=[...new Set(D.map(q=>q.n))].sort((a,b)=>a.localeCompare(b,'tr'));if(rv.n&&!N.includes(rv.n))rv.n='';const P=D.filter(q=>!rv.n||q.n===rv.n);document.body.dataset.u=rv.u;rvN=N;
+    app.innerHTML=`<button class="txt back" data-a="open" data-v="defter">‹ Yanlış defteri</button><div class="wrap"><h1>Gözden geçir</h1>${us.length>1?`<div class="uni" style="max-width:none;margin-bottom:0" role="group" aria-label="Sınav">${us.map(k=>`<button data-a="ru" data-v="${k}" aria-pressed="${rv.u===k}">${k.toUpperCase()}</button>`).join('')}</div>`:''}
+    <h2 style="font-size:16px">Ders</h2><div class="chips left" style="margin-top:8px">${G.map(g=>`<button data-a="rg" data-v="${esc(g.id)}" aria-pressed="${rv.g===g.id}">${esc(g.name)}</button>`).join('')}</div>
+    <h2 style="font-size:16px">Konu</h2><div class="chips left" style="margin-top:8px"><button data-a="rn" data-v="-1" aria-pressed="${!rv.n}">Hepsi, ${D.length}</button>${N.map((n,i)=>`<button data-a="rn" data-v="${i}" aria-pressed="${rv.n===n}">${esc(n)}, ${D.filter(q=>q.n===n).length}</button>`).join('')}</div>
+    <button class="go big" data-a="rgo">Rastgele çöz<small>${P.length} soru, ${ySum(P)[0].toLocaleLowerCase('tr')+ySum(P).slice(1)}</small></button><p class="dim" style="font-size:15px">Önce hiç çözemediklerin gelir. Hepsi 1 kez çözülünce sorular rastgele yeniden sorulur, sonra 2, 3 diye devam eder.</p></div>`;return}
+  if(ses.end){app.innerHTML=`<div class="mid focus"><canvas id="stage" role="img" aria-label="Kara delik"></canvas><h1>Tekrar bitti</h1><p>${ses.ok} doğru, ${ses.bad} yanlış</p><p class="dim">${ySum(yPool())}.</p><div class="chips"><button data-a="rmore">Devam et</button><button class="go" data-a="rend">Deftere dön</button></div></div>`;scene=(x,w,h,t)=>hole(x,w,h,t);return}
+  const q=yq(ses.id);if(!q){if(!yPick())return yHome();return yReview()}
+  document.body.dataset.u=gal(q.g)?.u||'tyt';const end=st?.id===q.id&&(st.don==='ok'||st.don==='show');
+  app.innerHTML=`<button class="txt back" id="draft" data-a="rstop">‹ Bitir</button><div class="wrap start" style="max-width:640px;margin:0 auto"><p class="dim">${esc(gal(q.g)?.name||'')}, ${esc(q.n)}</p>${solve(q)}${end?'<button class="go big" data-a="rnext">Sonraki soru</button>':''}</div>`;fill()}
+const yPool=()=>yAll().filter(q=>q.g===rv.g&&(!rv.n||q.n===rv.n));
+/* en az çözülenler arasından rastgele; bu turda sorulanlar ve son soru geriye kalır */
+function yPick(){const P=yPool();if(!P.length)return false;const m=Math.min(...P.map(yN)),R=P.length>1?P.filter(q=>q.id!==ses.id):P,m2=Math.min(...R.map(yN));let L=R.filter(q=>yN(q)===m2);
+  if(ses.lv!=null&&m>ses.lv)toast('Hepsini en az '+m+' kez çözdün, yeni tur başladı.');ses.lv=m;
+  const k=Math.min(...L.map(q=>ses.tr[q.id]||0));L=L.filter(q=>(ses.tr[q.id]||0)===k);ses.id=L[Math.floor(Math.random()*L.length)].id;st=null;return true}
+let rvN=[];
+async function yExport(){const L=yAll();toast('Yedek hazırlanıyor.');const parts=[JSON.stringify({etutEvreni:1,foto:1,docs:Object.fromEntries(Object.entries(docs).filter(([i])=>i!=='timer'))})];let eks=0;
+  for(const q of L){const b=await foto.blob(q.img);if(!b){eks++;continue}const d=await new Promise(z=>{const f=new FileReader();f.onload=()=>z(f.result);f.readAsDataURL(b)});parts.push('\n'+JSON.stringify({id:q.id,d}))}
+  const blob=new Blob(parts,{type:'application/json'}),name='etut-evreni-yedek.json',msg=eks?eks+' fotoğraf bulunamadı, yedeğe girmedi.':'';
+  if(window.claude?.use){if(!dl)return toast('Bu görünümde dosya kaydedilemiyor.');try{await dl.save({filename:name,data:blob});bkp({last:Date.now()});toast(msg||'Yedek hazır.')}catch{toast('Yedek kaydedilmedi.')}return}
+  ybk=new File([blob],name,{type:'application/json'});box(['yexp2'],'Yedek hazır',`<p>${L.length-eks} soru, ${(blob.size/1048576).toLocaleString('tr',{maximumFractionDigits:1})} MB. ${msg}</p><p class="dim">Dosyalar uygulamasına ya da kendine göndererek sakla.</p>`,'Kaydet',()=>{ySend()})}
+let ybk=null;
+async function ySend(){if(!ybk)return;try{if(navigator.canShare?.({files:[ybk]})){await navigator.share({files:[ybk]});bkp({last:Date.now()});return toast('Yedek hazır.')}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(ybk);a.download=ybk.name;a.click();bkp({last:Date.now()});setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+async function yImport(file){let L;try{L=(await file.text()).split('\n')}catch{return toast('Dosya okunamadı.')}
+  let head;try{head=JSON.parse(L[0])}catch{}if(head?.etutEvreni!==1||!head.docs)return toast('Bu bir Etüt evreni yedeği değil.');
+  toast('Yedek yükleniyor.');load(L[0]);let n=0,bad=0;const ok=i=>/^[a-z0-9-]{1,60}$/i.test(i),S=(v,k)=>String(v??'').slice(0,k);
+  for(const l of L.slice(1)){let p;try{p=JSON.parse(l)}catch{continue}const d=head.docs[p?.id];if(!d||d.k!=='y'||!ok(p.id)||!ok(d.g)||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.d))continue;if(yq(p.id)&&await foto.url(docs[p.id].img))continue;
+    try{const b=atob(p.d.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const ref=await foto.put(new Blob([u],{type:'image/jpeg'}));put(p.id,{k:'y',g:d.g,n:S(d.n,80)||'Ünite',c:S(d.c,120),img:ref,at:+d.at||Date.now(),t:+d.t||0,ok:Math.max(0,+d.ok||0),top:Math.max(0,+d.top||0),dog:Math.max(0,+d.dog||0)});n++}catch{bad++}}
+  render();toast(n+' soru yüklendi.'+(bad?' '+bad+' fotoğraf kaydedilemedi, yer kalmamış olabilir.':''))}
+document.addEventListener('change',async e=>{const t=e.target;
+  if(t.id==='yfile'&&t.files.length){ny.q=[...t.files];ny.all=ny.q.length;ny.no=0;if(await yNext()){yForm();$('scr').scrollTo(0,0)}else{ny.step='sec';yForm()}}
+  else if(t.id==='yimp'&&t.files[0]){const f=t.files[0];t.value='';yImport(f)}});
+document.addEventListener('input',e=>{if(e.target.id==='yans'&&ny){ny.c=e.target.value.trim();app.querySelectorAll('[data-a=yc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ny.c))}});
+const yRe=()=>{const y=$('scr').scrollTop;yForm();$('scr').scrollTo(0,y)};
+async function ySave(){
+  if(!ny||ybusy)return;if(!ny.g||!ny.n)return toast('Önce dersini ve ünitesini seç.');if(!ny.c)return toast('Doğru cevabı seç ya da yaz.');
+  if(ny.id){const id=ny.id,o=docs[id];put(id,{...o,g:ny.g,n:ny.n,c:ny.c});ny=null;go(id);return toast('Kaydedildi.')}
+  ybusy=true;$('ysave').textContent='Kaydediliyor';let ref;try{ref=await foto.put(ny.blob)}catch{ybusy=false;yRe();return toast('Fotoğraf kaydedilemedi. Cihazında yer olduğundan emin olup tekrar dene.')}
+  put(uid('y'),{k:'y',g:ny.g,n:ny.n,c:ny.c,img:ref,at:Date.now(),t:0,ok:0,top:0,dog:0});ybusy=false;URL.revokeObjectURL(ny.url);ny.c='';
+  if(await yNext()){toast('Kaydedildi, sıradaki fotoğraf.');if(location.hash==='#yekle'){yForm();$('scr').scrollTo(0,0)}return}
+  const g=ny.g;ny={u:ny.u,g:ny.g,n:ny.n,c:'',q:[],no:0,all:0,step:'sec'};if(location.hash==='#yekle')go('yd-'+g);toast('Deftere eklendi.')}
 
 /* ---- Süreli branş denemesi ---- */
 let bx=null,xdock=false;const XK='etut-brans';try{bx=JSON.parse(localStorage.getItem(XK)||'null')}catch{}
@@ -725,6 +869,15 @@ setInterval(tick,250);
 let last=0;
 function frame(now,once){const c=$('stage');if(c&&scene&&(once===true||now-last>(calm.matches?1000:32))){last=now;const[x,w,h]=fit(c);if(w)scene(x,w,h,calm.matches?1:now/1000)}if(once!==true){fly(now);requestAnimationFrame(frame)}}
 
+/* ---- Yedek hatırlatması: ilk girişte, sonra 7 günde bir ---- */
+let bkMem={};
+function bkp(n){let o=bkMem;try{o=JSON.parse(localStorage.getItem('etut-yedek')||'{}')||{}}catch{}if(n){o={...o,...n};bkMem=o;try{localStorage.setItem('etut-yedek',JSON.stringify(o))}catch{}}return o}
+let rt;function remindCheck(){clearTimeout(rt);rt=setTimeout(()=>{
+  if(!$('cd')||document.querySelector('dialog[open]')||T()||br||bx||document.hidden)return;
+  if(!Object.values(docs).some(d=>d.k==='p'||d.k==='d'||d.k==='y'))return;/* yedeklenecek bir şey yok */
+  const b=bkp();if(Date.now()-Math.max(b.seen||0,b.last||0)<7*864e5)return;bkp({seen:Date.now()});D.remind()},900)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)remindCheck()});
+
 /* ---- Pencereler ---- */
 let cur=null,okf=null;
 function box(key,title,body,ok,f,hid){cur=key;okf=f;dlg.innerHTML=`<form id="df"><h2 id="dt">${esc(title)}</h2>${body}<div class="end">${hid||''}<button type="button" class="txt" data-a="close">Kapat</button><button class="go">${ok}</button></div></form>`;if(!dlg.open)dlg.showModal()}
@@ -738,9 +891,13 @@ const D={
   renunit(id){box(['renunit',id],'Ünitenin adı',fld('Ünite adı','un',pl(id).name,'required'),'Kaydet',()=>{put(id,strip({...pl(id),name:$('un').value.trim()}));render()})},
   edits(id,sid){const s=pl(id).s.find(x=>x.id===sid);if(!s)return;box(['edits',id,sid],'Etüdü düzenle',fld('Etüt adı','sn',s.n)+fld('Süre, dakika (yalnızca azaltılabilir)','mn',s.min,num.replace('720',s.min)),'Kaydet',()=>{const p=pl(id);put(id,strip({...p,s:p.s.map(x=>x.id===sid?{...x,n:$('sn').value.trim(),min:Math.min(x.min,Math.max(1,Math.round(+$('mn').value)||1))}:x)}));render()},`<button type="button" class="txt" data-a="dels" data-v="${id}" data-s="${sid}">Sil</button>`)},
   wother(g){box(['wother',g],'Listede olmayan ünite',fld('Ünite adı','un','','required'),'Seç',()=>{pickU(g,$('un').value.trim())})},
-  about(){box(['about'],'Etüt evreni','<p><span class="dim">Yapanlar</span><br>Neverloses ve egestrol</p><p><span class="dim">İletişim</span><br><a id="ml" style="color:var(--hot);overflow-wrap:anywhere"></a></p><p class="dim">Claude ile geliştirildi<br>Sürüm 3.1</p>','Tamam',()=>{});dlg.querySelector('.txt').remove();const m=['etutevreni','gmail.com'].join(String.fromCharCode(64));$('ml').textContent=m;$('ml').href='mailto:'+m},
-  backup(){box(['backup'],'Yedek al','<p class="dim">Bu metni kopyala. Başka bir cihazda "Yedekten yükle" kısmına yapıştırabilir ya da Notlar\'da saklayabilirsin.</p><textarea id="bk" readonly aria-label="Yedek metni"></textarea>','Kopyala',()=>{const v=$('bk');v.select();const p=navigator.clipboard?.writeText(v.value);if(p)p.then(()=>{dlg.close();toast('Yedek kopyalandı.')},()=>{$('dt').textContent='Metni elle kopyala'});else $('dt').textContent='Metni elle kopyala';return 'stay'});
-    $('bk').value=JSON.stringify({etutEvreni:1,docs:Object.fromEntries(Object.entries(docs).filter(([i])=>i!=='timer'))})},
+  yother(){box(['yother'],'Listede olmayan ünite',fld('Ünite adı','un','','required'),'Seç',()=>{if(ny){ny.n=$('un').value.trim();yRe()}})},
+  about(){box(['about'],'Etüt evreni','<p><span class="dim">Yapanlar</span><br>Neverloses ve egestrol</p><p><span class="dim">İletişim</span><br><a id="ml" style="color:var(--hot);overflow-wrap:anywhere"></a></p><p class="dim">Claude ile geliştirildi<br>Sürüm 3.4</p>','Tamam',()=>{});dlg.querySelector('.txt').remove();const m=['etutevreni','gmail.com'].join(String.fromCharCode(64));$('ml').textContent=m;$('ml').href='mailto:'+m},
+  remind(){const Y=yAll().length,B=bkp(),bu=window.claude?.use;box(['remind'],'Yedek alma zamanı',`<p>${bu?'İlerlemen Claude hesabına kaydediliyor, yine de elinde bir kopya bulunsun.':'İlerlemen internette değil, <b>yalnızca bu cihazda</b> duruyor. Silinirse yedeğin olmadan geri getirilemez.'}</p>
+    <div><p><b>Şu durumlarda yedeğe ihtiyacın olur</b></p><ul style="margin:6px 0 0;padding-left:20px" class="dim">${(bu?['Oyunu Claude\'dan silersen','GitHub sürümüne geçmek istersen','Yanlışlıkla bir üniteyi ya da soruyu silersen']:['Ana ekrandaki simgeyi silersen','Tarayıcının site verilerini temizlersen','Telefonunu ya da tabletini değiştirir, sıfırlar veya kaybedersen']).map(t=>`<li>${t}</li>`).join('')}</ul></div>
+    <p class="dim" style="font-size:14px">${B.last?'Son yedeğin: '+dt(B.last)+'.':'Henüz yedek almadın.'} ${Y?'Yedek dosyası fotoğraflı sorularını da içerir.':''} Bu hatırlatma 7 günde bir çıkar.</p>`,'Yedek al',()=>{if(Y){yExport();return}D.backup();return'stay'});dlg.querySelector('.end .txt').textContent='Daha sonra'},
+  backup(){box(['backup'],'Yedek al','<p class="dim">Bu metni kopyala. Başka bir cihazda "Yedekten yükle" kısmına yapıştırabilir ya da Notlar\'da saklayabilirsin.</p><textarea id="bk" readonly aria-label="Yedek metni"></textarea>','Kopyala',()=>{const v=$('bk');v.select();const p=navigator.clipboard?.writeText(v.value);if(p)p.then(()=>{bkp({last:Date.now()});dlg.close();toast('Yedek kopyalandı. Notlar\'a yapıştırmayı unutma.')},()=>{$('dt').textContent='Metni elle kopyala'});else $('dt').textContent='Metni elle kopyala';return 'stay'});
+    $('bk').value=JSON.stringify({etutEvreni:1,docs:Object.fromEntries(Object.entries(docs).filter(([i,d])=>i!=='timer'&&d.k!=='y'))})},
   restore(){box(['restore'],'Yedekten yükle','<p class="dim">Yedek metnini yapıştır. Buradaki ilerlemen silinmez, yedektekiler eklenir.</p><textarea id="rs" required aria-label="Yedek metni"></textarea><p id="re" role="alert"></p>','Yükle',()=>{const n=load($('rs').value);if(!n){$('re').textContent='Bu metin okunamadı. Yedeğin tamamını kopyaladığından emin ol.';return 'stay'}skip=true;render();toast('Yedek yüklendi.')})},
   finish(){const t=T();if(!t)return;const m=Math.min(720,Math.floor(el(t)/6e4));if(m<1)return toast('Kaydetmek için en az 1 dakika çalışmalısın.');const p=pl(t.pid);box(['finish'],formed(p)?'Yeni uydu hazır':'Gezegenin hazır',`<p><span class="dim">Kronometreye göre çalıştığın süre</span><br><b id="fm" style="font:400 26px Unbounded,sans-serif">${mins(m)}</b></p>`+fld('Ne çalıştın? (isteğe bağlı)','sn','','placeholder="Örneğin 40 soru çözdüm"'),'Etüdü kaydet',()=>{const id=t.pid;addSession(id,m,$('sn').value.trim());del('timer');dock=null;rest=id;go('mola')})},
   cancel(){box(['cancel'],'Etütten vazgeç','<p>Bu süre kaydedilmeyecek.</p>','Vazgeç',()=>{const t=T();del('timer');dock=null;if(t)go(t.pid);else render()})}
@@ -782,6 +939,25 @@ const A={
   xhush(){$('xalarm').close()},xdock(){xdock=true;go('ana')},xback(){xdock=false;render();$('scr').scrollTo(0,0)},
   xcancel(){box(['xcancel'],'Denemeden vazgeç','<p>Bu deneme ve süresi kaydedilmeyecek.</p>','Vazgeç',()=>{saveX(null);awake(false);xdock=false;render()})},
   dropex(){box(['dropex'],'Analizi sil',`<p>${esc(exName(dr.a))} denemen ve ${mins(dr.min)} süren kaydedilmeyecek.</p>`,'Sil',()=>{dr=null;keep();render()})},
+  yadd(){const o=ny;ny={u:o?.u||'tyt',g:o?.g||'',n:o?.n||'',c:'',q:[],no:0,all:0,step:'sec'};go('yekle')},
+  yfrom(v){const e=ex(v),w=weak([e])[0],g=w?.g||EX[e.a].l[0].g[0];ny={u:uOf(e.a),g,n:w?.n||'',c:'',q:[],no:0,all:0,step:'sec'};go('yekle')},
+  yquit(v){if(ny&&!ny.id&&ny.step!=='sec'){const kal=ny.q.length;if(ny.url)URL.revokeObjectURL(ny.url);ny={u:ny.u,g:ny.g,n:ny.n,c:'',q:[],no:0,all:0,step:'sec'};if(kal)toast('Kalan '+(kal+1)+' fotoğraf eklenmedi.')}else if(ny?.id)ny=null;go(v)},
+  yrot(){const c=document.createElement('canvas');c.width=yw.height;c.height=yw.width;const x=c.getContext('2d');x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(yw,0,0);yw=c;ycr=[0,0,1,1];yForm()},
+  ycut(){const[a,b,c,d]=ycr,W=(c-a)*yw.width,H=(d-b)*yw.height,k=Math.min(1,1500/Math.max(W,H)),o=document.createElement('canvas');o.width=Math.max(1,Math.round(W*k));o.height=Math.max(1,Math.round(H*k));o.getContext('2d').drawImage(yw,a*yw.width,b*yw.height,W,H,0,0,o.width,o.height);
+    o.toBlob(z=>{if(!z||!ny)return toast('Fotoğraf hazırlanamadı.');ny.blob=z;ny.url=URL.createObjectURL(z);ny.step='bilgi';yForm();$('scr').scrollTo(0,0)},'image/jpeg',.82)},
+  yu(v){if(ny.u!==v){ny.u=v;ny.g='';ny.n=''}yRe()},yg(v){if(ny.g!==v){ny.g=v;ny.n=''}yRe()},yn(v){ny.n=yUnits(ny.g)[v];yRe()},yc(v){ny.c=ny.c===v?'':v;yRe()},ysave(){ySave()},
+  yedit(v){const q=yq(v);ny={id:v,u:gal(q.g)?.u||'tyt',g:q.g,n:q.n,c:q.c,img:q.img,q:[],step:'bilgi'};go('yekle')},
+  ydel(v){const o=docs[v];del(v);go('yd-'+o.g);if(!yAll().some(q=>q.g===o.g))go('defter');toast('Soru silindi.',()=>put(v,o));setTimeout(()=>{if(!docs[v])foto.del(o.img)},12000)},
+  yzoom(v,b){const z=$('zoom');z.className='';z.innerHTML='<img alt="Soru"><div class="bar2"><button data-a="zbig">Büyüt</button><button class="go" data-a="zoff">Kapat</button></div>';z.querySelector('img').src=b.src;z.showModal()},
+  zbig(v,b){const on=$('zoom').classList.toggle('big');b.textContent=on?'Küçült':'Büyüt'},zoff(){$('zoom').close()},yexp(){yExport()},
+  yrev(v){ses=null;rv={u:gal(v).u,g:v,n:''};go('tekrar')},ru(v){rv.u=v;rv.g='';rv.n='';yReview()},rg(v){rv.g=v;rv.n='';yReview()},rn(v){rv.n=v<0?'':rvN[v];yReview()},
+  rgo(){ses={id:'',tr:{},ok:0,bad:0,lv:null};if(!yPick())return;yReview();$('scr').scrollTo(0,0)},
+  rnext(){if(!ses)return;if(yPool().length<2){ses.end=true;st=null}else yPick();scene=null;yReview();$('scr').scrollTo(0,0)},
+  rstop(){if(ses&&ses.ok+ses.bad){ses.end=true;st=null;scene=null;yReview()}else{ses=null;st=null;go('defter')}},
+  rmore(){ses.end=false;yPick();scene=null;yReview();$('scr').scrollTo(0,0)},rend(){ses=null;st=null;go('defter')},
+  sopt(v){const q=yq(st?.id);if(!q||st.don)return;if(v===q.c){st.don='ok';yMark(true)}else{st.no.push(v);yMark(false)}sRe()},
+  stxt(){const q=yq(st?.id),v=$('sval').value.trim();if(!q)return;if(!v)return toast('Önce cevabını yaz.');st.val=v;if(duz(v)===duz(q.c)){st.don='ok';yMark(true)}else st.don='sor';sRe()},
+  sself(v){st.don=+v?'ok':'show';yMark(!!+v);sRe()},sshow(){if(!st||st.don)return;const e=$('sval');if(e)st.val=e.value.trim();st.don='show';yMark(false);sRe()},
   newex(){if(dr?.min&&!dr.id){go('analiz');return toast('Önce bu denemenin analizini bitir.')}dr={step:'tur',r:{},w:[]};keep();go('analiz')},
   wtype(v){dr.u=v;if(v==='tyt'){if(dr.a!=='tyt'){dr.r={};dr.w=[]}dr.a='tyt';dr.step='puan'}keep();wizard();if(v==='tyt')$('scr').scrollTo(0,0)},
   warea(v){if(dr.a!==v){dr.r={};dr.w=[]}dr.a=v;dr.step='puan';keep();wizard();$('scr').scrollTo(0,0)},
@@ -822,7 +998,7 @@ document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='first'){const id=addUnit(sel.g,$('fn').value);if(id){document.activeElement?.blur();go(id)}}
   else if(okf){const again=okf();if(again==='stay');else if(again){$('un').value='';$('un').focus();render();toast('Eklendi.')}else dlg.close()}});
 dlg.addEventListener('close',()=>{cur=null;okf=null});
-addEventListener('hashchange',()=>{if(location.hash!=='#mola')rest=null;render();$('scr').scrollTo(0,0)});
+addEventListener('hashchange',()=>{st=null;if(location.hash!=='#tekrar')ses=null;if(location.hash!=='#mola')rest=null;render();$('scr').scrollTo(0,0)});
 let rw=innerWidth;addEventListener('resize',()=>{sky();if(innerWidth!==rw){rw=innerWidth;if(!$('first')&&!$('card'))render()}});
 
 /* yakınlaştırma ve sayfanın lastik gibi oynaması kapalı */
@@ -830,7 +1006,7 @@ for(const g of['gesturestart','gesturechange'])document.addEventListener(g,e=>e.
 document.addEventListener('dblclick',e=>e.preventDefault());
 document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 document.addEventListener('touchmove',e=>{if(!e.cancelable)return;if(e.touches.length>1)return e.preventDefault();
-  for(let n=e.target;n&&n!==document.body;n=n.parentElement){if(n.type==='range'||n.scrollWidth>n.clientWidth+1&&n.matches('.month')||n.scrollHeight>n.clientHeight+1&&n.matches('#scr,dialog,textarea'))return}e.preventDefault()},{passive:false});
+  for(let n=e.target;n&&n!==document.body;n=n.parentElement){if(n.type==='range'||n.scrollWidth>n.clientWidth+1&&n.matches('.month')||n.scrollHeight>n.clientHeight+1&&n.matches('#scr,dialog,textarea')||n.id==='zoom')return}e.preventDefault()},{passive:false});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement?.matches?.('input,textarea'))window.scrollTo(0,0)},60));
 
 const hot=window.claude?.hot;
@@ -839,7 +1015,7 @@ function boot(s){s=s||{};if(s.docs&&!Object.keys(docs).length){docs=s.docs;dirty
   dock=s.dock||null;skip=!!s.skip;sel=s.sel||sel;target=s.target||0;sky();render();
   if(s.cur&&D[s.cur[0]])try{D[s.cur[0]](...s.cur.slice(1))}catch{}
   (s.v||[]).forEach(([i,v])=>{const e=$(i);if(e)typeof v==='boolean'?e.checked=v:e.value=v});
-  requestAnimationFrame(frame);link();window.claude?.use?.('downloads')?.then(d=>{dl=d;sacts()},()=>{})}
+  requestAnimationFrame(frame);link();assetsP=window.claude?.use?Promise.resolve(window.claude.use('assets')).then(a=>assets=a,()=>null):null;window.claude?.use?.('downloads')?.then(d=>{dl=d;sacts()},()=>{})}
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }
 </script>
