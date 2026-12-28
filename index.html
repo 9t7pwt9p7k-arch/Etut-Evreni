@@ -109,6 +109,9 @@ input[aria-invalid=true]{border-color:var(--hot)!important}
 .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.opts button{min-height:58px;padding:0;border-radius:16px;font:400 20px Unbounded,Figtree,sans-serif}.opts button:disabled{cursor:default}.opts .ok{background:#93bfb6;color:#0b1f1b}.opts .no{background:none;border:1.5px solid var(--hot);color:var(--hot);text-decoration:line-through}.opts .dimmed{opacity:.4}.kac{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.kac b{font-weight:600}.kac span{color:var(--dim);font-size:14px}
 .ans{background:var(--up);border-radius:18px;padding:14px;text-align:center}.ans b{display:block;font:400 30px Unbounded,Figtree,sans-serif;overflow-wrap:anywhere}.ans span{color:var(--dim);font-size:14px}
 #zoom{width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;padding:0;background:#000;overflow:auto;touch-action:pan-x pan-y}#zoom img{display:block;width:100%;margin:auto}#zoom.big img{width:220%;max-width:none}#zoom .bar2{position:fixed;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:10px}
+#tour{width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;padding:14px max(20px,5vw) max(22px,env(safe-area-inset-bottom));background:#000}#tour[open]{display:flex;flex-direction:column}#tour canvas{flex:1 1 200px;min-height:130px;width:100%;display:block}
+#tour .tx{max-width:520px;width:100%;margin:0 auto;text-align:center;display:grid;gap:10px;min-height:190px;align-content:start}#tour .tx p{color:var(--dim)}#tour .skip{align-self:flex-end}.dots{display:flex;justify-content:center;gap:9px;margin:14px 0 18px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots .on{background:var(--hot)}
+#tour .nav{max-width:520px;width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:10px}#tour .nav button{min-height:52px;border-radius:18px}
 #stage{display:block;width:100%;height:clamp(250px,44vh,440px)}
 .mid{text-align:center;justify-items:center;display:grid;gap:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -137,6 +140,7 @@ dialog::backdrop{background:#000b}dialog form{display:grid;gap:14px}dialog .chip
 <dialog id="alarm" aria-labelledby="at"><h2 id="at">Mola bitti</h2><p class="dim" style="margin:10px 0 18px">Hazırsan yeni bir etüde başlayabilirsin.</p><div class="end"><button class="go" data-a="hush">Alarmı kapat</button></div></dialog>
 <dialog id="xalarm" aria-labelledby="xt2"><h2 id="xt2">Süre doldu</h2><p class="dim" style="margin:10px 0 18px">Denemeyi bitirebilir ya da ek süreyle çözmeye devam edebilirsin.</p><div class="end"><button class="txt" data-a="xhush">Alarmı kapat</button><button data-a="xext" style="background:var(--bg)">Ek süre</button><button class="go" data-a="xend">Denemeyi bitir</button></div></dialog>
 <dialog id="zoom" aria-label="Soru fotoğrafı"></dialog>
+<dialog id="tour" aria-labelledby="tt"></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -426,7 +430,7 @@ function render(){
   else universe(h==='ayt'?'ayt':'tyt');
   if(bx&&xdock&&!$('xmini')){const b=document.createElement('button');b.className='go';b.dataset.a='xback';b.id='xmini';b.style.cssText='position:sticky;bottom:14px;margin-top:20px;align-self:center;z-index:2';app.append(b);xTick()}
   if(t&&dock&&!(bx&&!xdock)){const b=document.createElement('button');b.className='go';b.dataset.a='refocus';b.id='mini';b.style.cssText='position:sticky;bottom:14px;margin-top:20px;align-self:center';b.textContent='Süren etüt';app.append(b)}
-  if(h!=='mola')quiet=false;music();sync();tick();if(h==='menu'&&!$('xclk')||$('clk'))snug('#stage');frame(performance.now(),true);remindCheck()}
+  if(h!=='mola')quiet=false;music();sync();tick();if(h==='menu'&&!$('xclk')||$('clk'))snug('#stage');frame(performance.now(),true);tourCheck();remindCheck()}
 
 const SHIP=`<svg viewBox="0 0 80 80" aria-hidden="true"><g transform="rotate(28 40 40)">
 <path d="M34 64q-3 7 1 13 2-4 2-4 1 5 3 7 2-2 3-7 0 0 2 4 4-6 1-13z" fill="#e0a08c"/><path d="M37 64q-1 5 3 9 4-4 3-9z" fill="#f3dfb4"/>
@@ -869,6 +873,23 @@ setInterval(tick,250);
 let last=0;
 function frame(now,once){const c=$('stage');if(c&&scene&&(once===true||now-last>(calm.matches?1000:32))){last=now;const[x,w,h]=fit(c);if(w)scene(x,w,h,calm.matches?1:now/1000)}if(once!==true){fly(now);requestAnimationFrame(frame)}}
 
+/* ---- Tanıtım: bu cihazda ilk açılışta bir kez ---- */
+let ti=0,tseen=false,traf=0;
+const TUR=[
+ ["YKS Evreni’ne hoş geldin","Dersler galaksi, üniteler gezegendir. Her ünite bir toz bulutu olarak başlar. İlk etüdün onu gezegene çevirir, sonraki her etüt bir uydu ekler. Ünite bitince bayrağını dikersin.",(x,w,h,t)=>{const k=t%15,q=h*.86,id='tur-2',n=Math.min(4,Math.floor((k-4)/1.6)+1),p={id,known:true,knownAt:Date.now(),at:Date.now(),s:Array.from({length:Math.max(0,n)},(_,i)=>({id:'tur'+i,min:50}))},G=Math.min(w/2/2.2,q/3),sp=(X,a,b,z,sd)=>spin(X,a,b,z,sd,t);x.save();x.translate(0,h-q);
+   const e=sm(0,1,k/3.6),D=Math.min(w*.3,q*.36);if(k<4)dust(x,w/2,q/2,D+(G/.42-D)*e,hash(id),Math.min(1,k/3.6),t,sp);else{world(x,w,q,p,t,null,sp);if(k>11){x.translate(w/2,q/2);x.rotate(TF);x.translate(0,-lastR+1);flag(x,lastR*.8*sm(11,11.6,k),t)}}x.restore()}],
+ ["Denemelerini analiz et","TYT, AYT ya da branş denemeni ders ders gir, yanlışlarının ünitesini seç. Netlerini ve en çok takıldığın üniteleri görürsün. Branş denemesini süre tutarak burada da çözebilirsin.",(x,w,h,t)=>comet(x,w,h,.85,t)],
+ ["Yanlışlarını yeniden çöz","Yanlış yaptığın sorunun fotoğrafını çek, ünitesini ve cevabını ekle. Sonra kağıtta yeniden çöz, cevabını işaretle. Hiç çözemediklerin önce karşına çıkar.",(x,w,h,t)=>hole(x,w,h,t)],
+ ["Yedeğini almayı unutma",()=>window.claude?.use?"İlerlemen Claude hesabına kaydedilir. Yine de ara sıra ana ekrandan yedek alman iyi olur.":"İlerlemen yalnızca bu cihazda durur. Uygulamayı ya da tarayıcı verilerini silersen kaybolur. Ana ekrandaki Yedek al düğmesini haftada bir kullan, sana hatırlatacağız.",(x,w,h,t)=>{const S=Math.min(h*.5,w*.42,230),y=Math.sin(t*.9)*S*.03;x.save();x.translate(w/2,h*.66+y);x.rotate(.42);x.fillStyle='#ded8ca';const r=rnd(3);for(let i=0;i<34;i++){const v=(r()+t*(.12+r()*.2))%1;x.globalAlpha=.5*(1-v);disc(x,(r()-.5)*S*.5*(1+v),S*(.12+v*.75),.7+r()*1.6)}x.globalAlpha=1;gemi(x,S,1,t);x.restore()}]];
+function tourSeen(v){if(v){tseen=true;try{localStorage.setItem('etut-tur','1')}catch{}}try{return tseen||localStorage.getItem('etut-tur')==='1'}catch{return tseen}}
+function tourDraw(){const[a,b]=TUR[ti],end=ti===TUR.length-1,d=$('tour');
+  d.innerHTML=`<button class="txt skip" data-a="tskip" ${end?'style="visibility:hidden"':''}>Tanıtımı atla</button><canvas id="tc" aria-hidden="true"></canvas><div class="tx" aria-live="polite"><h1 id="tt" tabindex="-1" style="outline:none;font-size:clamp(23px,5.600vw,34px)">${a}</h1><p>${typeof b==='function'?b():b}</p></div><div class="dots" role="img" aria-label="Adım ${ti+1} / ${TUR.length}">${TUR.map((_,i)=>`<i class="${i===ti?'on':''}"></i>`).join('')}</div><div class="nav" ${ti?'':'style="grid-template-columns:1fr"'}>${ti?'<button data-a="tback">Geri</button>':''}<button class="go" id="tgo" data-a="tnext">${end?'Başla':'Devam et'}</button></div>`;$('tt').focus({preventScroll:true})}
+function tour(){ti=0;tourDraw();if(!$('tour').open)$('tour').showModal();$('tt').focus({preventScroll:true});cancelAnimationFrame(traf);let l=0;const t0=performance.now();
+  const go=n=>{if(!$('tour').open)return;if(n-l>(calm.matches?1000:32)){l=n;const[x,w,h]=fit($('tc'));if(w&&h)TUR[ti][2](x,w,h,calm.matches?13:(n-t0)/1000)}traf=requestAnimationFrame(go)};traf=requestAnimationFrame(go)}
+$('tour').addEventListener('close',()=>{tourSeen(1);const b=bkp();if(!b.seen&&!b.last)bkp({seen:Date.now()-6*864e5});/* yedek uyarısı aynı anda çıkmasın */});
+{let sx=null;$('tour').addEventListener('pointerdown',e=>{sx=e.target.closest('button')?null:[e.clientX,e.clientY]});$('tour').addEventListener('pointerup',e=>{if(!sx)return;const dx=e.clientX-sx[0],dy=e.clientY-sx[1];sx=null;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;if(dx<0&&ti<TUR.length-1){ti++;tourDraw()}else if(dx>0&&ti){ti--;tourDraw()}})}
+function tourCheck(){if(!$('cd')||tourSeen()||document.querySelector('dialog[open]')||T()||br||bx)return;tour()}
+
 /* ---- Yedek hatırlatması: ilk girişte, sonra 7 günde bir ---- */
 let bkMem={};
 function bkp(n){let o=bkMem;try{o=JSON.parse(localStorage.getItem('etut-yedek')||'{}')||{}}catch{}if(n){o={...o,...n};bkMem=o;try{localStorage.setItem('etut-yedek',JSON.stringify(o))}catch{}}return o}
@@ -892,7 +913,7 @@ const D={
   edits(id,sid){const s=pl(id).s.find(x=>x.id===sid);if(!s)return;box(['edits',id,sid],'Etüdü düzenle',fld('Etüt adı','sn',s.n)+fld('Süre, dakika (yalnızca azaltılabilir)','mn',s.min,num.replace('720',s.min)),'Kaydet',()=>{const p=pl(id);put(id,strip({...p,s:p.s.map(x=>x.id===sid?{...x,n:$('sn').value.trim(),min:Math.min(x.min,Math.max(1,Math.round(+$('mn').value)||1))}:x)}));render()},`<button type="button" class="txt" data-a="dels" data-v="${id}" data-s="${sid}">Sil</button>`)},
   wother(g){box(['wother',g],'Listede olmayan ünite',fld('Ünite adı','un','','required'),'Seç',()=>{pickU(g,$('un').value.trim())})},
   yother(){box(['yother'],'Listede olmayan ünite',fld('Ünite adı','un','','required'),'Seç',()=>{if(ny){ny.n=$('un').value.trim();yRe()}})},
-  about(){box(['about'],'YKS Evreni','<p><span class="dim">Yapanlar</span><br>Neverloses ve egestrol</p><p><span class="dim">İletişim</span><br><a id="ml" style="color:var(--hot);overflow-wrap:anywhere"></a></p><p class="dim">Claude ile geliştirildi<br>Sürüm 3.6</p>','Tamam',()=>{});dlg.querySelector('.txt').remove();const m=['etutevreni','gmail.com'].join(String.fromCharCode(64));$('ml').textContent=m;$('ml').href='mailto:'+m},
+  about(){box(['about'],'YKS Evreni','<p><span class="dim">Yapanlar</span><br>Neverloses ve egestrol</p><p><span class="dim">İletişim</span><br><a id="ml" style="color:var(--hot);overflow-wrap:anywhere"></a></p><p class="dim">Claude ile geliştirildi<br>Sürüm 3.7</p><button type="button" data-a="tour" style="background:var(--bg)">Tanıtımı yeniden izle</button>','Tamam',()=>{});dlg.querySelector('.txt').remove();const m=['etutevreni','gmail.com'].join(String.fromCharCode(64));$('ml').textContent=m;$('ml').href='mailto:'+m},
   remind(){const Y=yAll().length,B=bkp(),bu=window.claude?.use;box(['remind'],'Yedek alma zamanı',`<p>${bu?'İlerlemen Claude hesabına kaydediliyor, yine de elinde bir kopya bulunsun.':'İlerlemen internette değil, <b>yalnızca bu cihazda</b> duruyor. Silinirse yedeğin olmadan geri getirilemez.'}</p>
     <div><p><b>Şu durumlarda yedeğe ihtiyacın olur</b></p><ul style="margin:6px 0 0;padding-left:20px" class="dim">${(bu?['Oyunu Claude\'dan silersen','GitHub sürümüne geçmek istersen','Yanlışlıkla bir üniteyi ya da soruyu silersen']:['Ana ekrandaki simgeyi silersen','Tarayıcının site verilerini temizlersen','Telefonunu ya da tabletini değiştirir, sıfırlar veya kaybedersen']).map(t=>`<li>${t}</li>`).join('')}</ul></div>
     <p class="dim" style="font-size:14px">${B.last?'Son yedeğin: '+dt(B.last)+'.':'Henüz yedek almadın.'} ${Y?'Yedek dosyası fotoğraflı sorularını da içerir.':''} Bu hatırlatma 7 günde bir çıkar.</p>`,'Yedek al',()=>{if(Y){yExport();return}D.backup();return'stay'});dlg.querySelector('.end .txt').textContent='Daha sonra'},
@@ -975,6 +996,7 @@ const A={
   async save(){if(!shot)return;if(dl){try{await dl.save({filename:'yks-evreni-ozet.png',data:shot.blob})}catch{toast('Kaydedilmedi. Görsele basılı tutmayı dene.')}return}
     const a=document.createElement('a');a.href=shot.url;a.download='yks-evreni-ozet.png';a.click()},
   async copy(){if(!shot)return;const t=say(shot.W,who.trim());try{await navigator.clipboard.writeText(t);toast('Metin kopyalandı.')}catch{toast(t)}},
+  tskip(){tourSeen(1);$('tour').close()},tback(){if(ti){ti--;tourDraw()}},tnext(){if(ti<TUR.length-1){ti++;tourDraw()}else{tourSeen(1);$('tour').close()}},tour(){dlg.close();tour()},
   more(){month=!month;if(!month&&pick>6)pick=null;stats();$('more').focus()},
   day(v){pick=pick===+v?null:+v;stats();$('st').querySelector(`[data-v="${v}"]`)?.focus({preventScroll:true})},
   tobreak(){dock=true;go('mola')},skipbreak(){const id=rest;rest=null;go(id)},bgo(){startBreak(bmin)},hush,
