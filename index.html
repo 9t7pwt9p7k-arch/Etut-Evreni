@@ -310,10 +310,10 @@ function spin(x,cx,cy,R,seed,t,old){const{e,W,q}=surf(seed,R),[a,b,c]=PAL[seed%P
   x.strokeStyle='#fff1dc55';x.lineWidth=Math.max(1,R*.02);x.beginPath();x.arc(0,0,R*.985,Math.PI*.95,Math.PI*1.6);x.stroke();if(rg)ring(false);x.restore();x.globalAlpha=al}
 
 /* arka planda 5 saniyede bir geçen kuyruklu yıldız */
-let fl=null,flT=0,flDirty=false,flM=0;
-function fly(now){const c=$('fly'),study=!!$('clk'),on=!calm.matches&&(study||location.hash==='#mola'||$('cd')),gap=study?30000:5000;
+let fl=null,flT=0,flDirty=false;
+function fly(now){const c=$('fly'),on=!calm.matches&&!$('clk')&&!$('xclk')&&(location.hash==='#mola'||$('cd')),gap=5000;
   if(!on){if(flDirty){fit(c);flDirty=false}fl=null;flT=0;return}
-  if(flM!==gap){flM=gap;flT=0}if(!flT)flT=now-gap+(study?6000:1000);
+  if(!flT)flT=now-gap+1000;
   if(now-flT>=gap){flT=now;const w=innerWidth,h=innerHeight,dir=Math.random()<.5?1:-1,an=(.12+Math.random()*.4)*(Math.random()<.75?1:-1),y=h*(an>0?.02+Math.random()*.6:.4+Math.random()*.55);fl={dir,an,y,len:Math.min(300,w*.32)*(.8+Math.random()*.4),R:2.6+Math.random()*2,dur:2300+Math.random()*900,col:Math.random()<.5?'#93bfb6':'#e0a08c',s:Math.random()*1e9|0}}
   if(!fl){if(flDirty){fit(c);flDirty=false}return}
   const k=(now-flT)/fl.dur,[x,w]=fit(c);flDirty=true;if(k>=1){fl=null;x.clearRect(0,0,innerWidth,innerHeight);flDirty=false;return}
@@ -892,7 +892,7 @@ const D={
   edits(id,sid){const s=pl(id).s.find(x=>x.id===sid);if(!s)return;box(['edits',id,sid],'Etüdü düzenle',fld('Etüt adı','sn',s.n)+fld('Süre, dakika (yalnızca azaltılabilir)','mn',s.min,num.replace('720',s.min)),'Kaydet',()=>{const p=pl(id);put(id,strip({...p,s:p.s.map(x=>x.id===sid?{...x,n:$('sn').value.trim(),min:Math.min(x.min,Math.max(1,Math.round(+$('mn').value)||1))}:x)}));render()},`<button type="button" class="txt" data-a="dels" data-v="${id}" data-s="${sid}">Sil</button>`)},
   wother(g){box(['wother',g],'Listede olmayan ünite',fld('Ünite adı','un','','required'),'Seç',()=>{pickU(g,$('un').value.trim())})},
   yother(){box(['yother'],'Listede olmayan ünite',fld('Ünite adı','un','','required'),'Seç',()=>{if(ny){ny.n=$('un').value.trim();yRe()}})},
-  about(){box(['about'],'Etüt evreni','<p><span class="dim">Yapanlar</span><br>Neverloses ve egestrol</p><p><span class="dim">İletişim</span><br><a id="ml" style="color:var(--hot);overflow-wrap:anywhere"></a></p><p class="dim">Claude ile geliştirildi<br>Sürüm 3.4</p>','Tamam',()=>{});dlg.querySelector('.txt').remove();const m=['etutevreni','gmail.com'].join(String.fromCharCode(64));$('ml').textContent=m;$('ml').href='mailto:'+m},
+  about(){box(['about'],'Etüt evreni','<p><span class="dim">Yapanlar</span><br>Neverloses ve egestrol</p><p><span class="dim">İletişim</span><br><a id="ml" style="color:var(--hot);overflow-wrap:anywhere"></a></p><p class="dim">Claude ile geliştirildi<br>Sürüm 3.5</p>','Tamam',()=>{});dlg.querySelector('.txt').remove();const m=['etutevreni','gmail.com'].join(String.fromCharCode(64));$('ml').textContent=m;$('ml').href='mailto:'+m},
   remind(){const Y=yAll().length,B=bkp(),bu=window.claude?.use;box(['remind'],'Yedek alma zamanı',`<p>${bu?'İlerlemen Claude hesabına kaydediliyor, yine de elinde bir kopya bulunsun.':'İlerlemen internette değil, <b>yalnızca bu cihazda</b> duruyor. Silinirse yedeğin olmadan geri getirilemez.'}</p>
     <div><p><b>Şu durumlarda yedeğe ihtiyacın olur</b></p><ul style="margin:6px 0 0;padding-left:20px" class="dim">${(bu?['Oyunu Claude\'dan silersen','GitHub sürümüne geçmek istersen','Yanlışlıkla bir üniteyi ya da soruyu silersen']:['Ana ekrandaki simgeyi silersen','Tarayıcının site verilerini temizlersen','Telefonunu ya da tabletini değiştirir, sıfırlar veya kaybedersen']).map(t=>`<li>${t}</li>`).join('')}</ul></div>
     <p class="dim" style="font-size:14px">${B.last?'Son yedeğin: '+dt(B.last)+'.':'Henüz yedek almadın.'} ${Y?'Yedek dosyası fotoğraflı sorularını da içerir.':''} Bu hatırlatma 7 günde bir çıkar.</p>`,'Yedek al',()=>{if(Y){yExport();return}D.backup();return'stay'});dlg.querySelector('.end .txt').textContent='Daha sonra'},
