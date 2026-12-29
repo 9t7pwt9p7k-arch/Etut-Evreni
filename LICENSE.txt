@@ -1,0 +1,22 @@
+© 2026 Neverloses ve egestrol. Tüm hakları saklıdır.
+
+Etüt Evreni'nin kodu, çizimleri, metinleri, adı ve logosu Neverloses ve
+egestrol'e aittir. Bu deponun herkese açık olması kullanım izni vermez.
+
+Yazılı izin olmadan bu içeriğin tamamı veya bir kısmı kopyalanamaz,
+değiştirilemez, dağıtılamaz, satılamaz ya da başka bir uygulama veya sitede
+yayınlanamaz. Uygulamayı resmi adresinden açıp kişisel olarak kullanmak
+serbesttir.
+
+Uygulamadaki Unbounded ve Figtree yazı tipleri bu notun dışındadır. Onlar
+kendi sahiplerine aittir ve SIL Open Font License 1.1 ile dağıtılır.
+
+İzin ve iletişim: etutevreni@gmail.com
+
+---
+
+© 2026 Neverloses and egestrol. All rights reserved.
+This repository is public for hosting only. No permission is granted to copy,
+modify, distribute, sell or republish any part of it without written consent.
+The Unbounded and Figtree fonts are excluded and remain under the SIL Open
+Font License 1.1. Contact: etutevreni@gmail.com
