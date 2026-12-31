@@ -1,0 +1,94 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function girdi() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    // Kişisel kayıtlar: herkes yalnızca kendininkini görür
+    match /{kok}/{uid}/kayit/{id} {
+      function sahibi() {
+        return kok in ['kullanici', 'deneme'] && girdi() && request.auth.uid == uid;
+      }
+      function gecerli() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['v', 'r', 't'])
+          && (d.v == null || (d.v is string && d.v.size() < 300000))
+          && d.r is int && d.t == request.time;
+      }
+      allow read, delete: if sahibi();
+      allow create: if sahibi() && gecerli() && request.resource.data.r == 1;
+      allow update: if sahibi() && gecerli()
+        && request.resource.data.r == resource.data.r + 1;
+    }
+
+    // Takımyıldızı: takımı yalnızca üyeleri görür
+    match /{tk}/{tid} {
+      function burasi() {
+        return tk in ['takim', 'denemetakim'] && girdi();
+      }
+      function benimSatirim() {
+        let b = request.resource.data.u[request.auth.uid];
+        return b.keys().hasOnly(['ad', 'g', 'gd', 'h', 'hd', 's', 'sb'])
+          && b.ad is string && b.ad.size() > 0 && b.ad.size() <= 20
+          && b.g is string && b.g.size() == 10
+          && b.h is string && b.h.size() == 10
+          && b.sb is string && b.sb.size() == 10
+          && b.gd is int && b.gd >= 0 && b.gd <= 1440
+          && b.hd is int && b.hd >= 0 && b.hd <= 10080
+          && b.s is int && b.s >= 0 && b.s <= 3000;
+      }
+      function yapi() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['ad', 'kurucu', 'kod', 'uy', 'u', 'yasak', 't'])
+          && d.ad is string && d.ad.size() > 0 && d.ad.size() <= 30
+          && d.kod is string && d.kod.size() == 8
+          && d.uy is list && d.uy.size() <= 20
+          && d.yasak is list && d.yasak.size() <= 200
+          && d.u.keys().toSet() == d.uy.toSet()
+          && d.uy.size() == d.u.size()
+          && d.kurucu in d.uy;
+      }
+      function kendiSatiri() {
+        let me = request.auth.uid;
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['u', 'uy'])
+          && request.resource.data.u.diff(resource.data.u).affectedKeys().hasOnly([me])
+          && !(me in resource.data.yasak)
+          && (!(me in request.resource.data.uy) || benimSatirim());
+      }
+      function kurucuIsi() {
+        let f = request.resource.data.u.diff(resource.data.u);
+        return resource.data.kurucu == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['u', 'uy', 'yasak', 'kod'])
+          && f.addedKeys().size() == 0 && f.changedKeys().size() == 0;
+      }
+      allow read: if burasi() && request.auth.uid in resource.data.uy;
+      allow create: if burasi() && yapi() && benimSatirim()
+        && request.resource.data.kurucu == request.auth.uid
+        && request.resource.data.uy == [request.auth.uid];
+      allow update: if burasi() && yapi() && (kendiSatiri() || kurucuIsi());
+      allow delete: if burasi() && resource.data.kurucu == request.auth.uid;
+    }
+
+    // Davet kodları: kodu bilen tek tek açabilir, liste alınamaz
+    match /{kk}/{kod} {
+      function burasi() {
+        return kk in ['kod', 'denemekod'] && girdi();
+      }
+      function takimYolu(tid) {
+        return kk == 'kod'
+          ? /databases/$(database)/documents/takim/$(tid)
+          : /databases/$(database)/documents/denemetakim/$(tid);
+      }
+      allow get: if burasi();
+      allow create: if burasi() && kod.matches('^[A-Z2-9]{8}$')
+        && request.resource.data.keys().hasOnly(['tid', 'ad'])
+        && request.resource.data.tid is string
+        && getAfter(takimYolu(request.resource.data.tid)).data.kurucu == request.auth.uid
+        && getAfter(takimYolu(request.resource.data.tid)).data.kod == kod
+        && getAfter(takimYolu(request.resource.data.tid)).data.ad == request.resource.data.ad;
+      allow delete: if burasi()
+        && get(takimYolu(resource.data.tid)).data.kurucu == request.auth.uid;
+    }
+  }
+}
